@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Controllers\Admin;
+
+use App\Models\AdminModel;
+
+class Password extends AdminController
+{
+    public function edit(): string
+    {
+        return $this->render('password', 'Change Password');
+    }
+
+    public function update()
+    {
+        $rules = [
+            'current_password' => ['label' => 'Current password', 'rules' => 'required'],
+            'new_password'     => ['label' => 'New password', 'rules' => 'required|min_length[8]|max_length[72]'],
+            'confirm_password' => ['label' => 'Confirm password', 'rules' => 'required|matches[new_password]'],
+        ];
+
+        if (! $this->validate($rules)) {
+            return redirect()->to('admin/password')->with('error', implode(' ', $this->validator->getErrors()));
+        }
+
+        $admins = new AdminModel();
+        $admin  = $admins->find(session()->get('admin_id'));
+
+        if ($admin === null || ! password_verify((string) $this->request->getPost('current_password'), $admin['password_hash'])) {
+            return redirect()->to('admin/password')->with('error', 'The current password is wrong.');
+        }
+
+        $admins->update($admin['id'], [
+            'password_hash' => password_hash((string) $this->request->getPost('new_password'), PASSWORD_DEFAULT),
+        ]);
+
+        return redirect()->to('admin/password')->with('success', 'Password changed.');
+    }
+}

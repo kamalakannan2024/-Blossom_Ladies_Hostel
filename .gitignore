@@ -1,0 +1,17 @@
+# Local settings (contains the database password)
+.env
+
+# Runtime files
+writable/cache/*
+writable/logs/*
+writable/session/*
+writable/uploads/*
+writable/debugbar/*
+!writable/**/index.html
+!writable/**/.htaccess
+
+# Photos uploaded from the admin panel
+public/uploads/gallery/*
+!public/uploads/gallery/.gitkeep
+
+/vendor/
