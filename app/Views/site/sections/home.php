@@ -1,18 +1,16 @@
-<?= $this->extend('layouts/site') ?>
-<?= $this->section('content') ?>
-
+<div id="home" class="page-anchor">
 <div class="wrap">
     <h1 class="hero-title"><?= esc($content['hero_title']) ?></h1>
 
     <div class="hero-grid">
         <div class="card logo-card">
-            <img src="<?= base_url('assets/img/logo-card.jpg') ?>" alt="Blossom Ladies Hostel">
+            <img src="<?= base_url('assets/img/LOGO-BLOSSOM.jpeg') ?>" alt="">
+            <p class="logo-name">Blossom</p>
+            <p class="logo-sub">Ladies Hostel</p>
         </div>
 
         <div class="card hero-main">
-            <?php if ($main): ?>
-                <img src="<?= base_url($main['image']) ?>" alt="<?= esc($main['title'], 'attr') ?>">
-            <?php endif ?>
+            <img src="<?= base_url('assets/img/Home_pic_bg.jpeg') ?>" alt="">
             <ul class="hero-lines">
                 <?php foreach (text_lines($content['hero_lines']) as $line): ?>
                     <li><?= esc($line) ?></li>
@@ -22,12 +20,11 @@
 
         <div class="thumbs">
             <?php foreach ($thumbs as $thumb): ?>
-                <a class="card" href="<?= site_url('gallery') ?>">
+                <a class="card photo-viewer-trigger" href="<?= base_url($thumb['image']) ?>" data-photo-title="<?= esc($thumb['title'] ?: 'Hostel photo', 'attr') ?>">
                     <img src="<?= base_url($thumb['image']) ?>" alt="<?= esc($thumb['title'] ?: 'Hostel photo', 'attr') ?>">
                 </a>
             <?php endforeach ?>
         </div>
     </div>
 </div>
-
-<?= $this->endSection() ?>
+</div>

@@ -7,5 +7,5 @@ use CodeIgniter\Model;
 class AdminModel extends Model
 {
     protected $table         = 'admins';
-    protected $allowedFields = ['username', 'password_hash'];
+    protected $allowedFields = ['username', 'email', 'password_hash'];
 }

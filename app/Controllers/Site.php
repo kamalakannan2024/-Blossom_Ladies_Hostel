@@ -13,44 +13,31 @@ class Site extends BaseController
 {
     protected $helpers = ['url', 'site'];
 
+    /** The whole website on one page; the menu scrolls to each section. */
     public function home(): string
     {
         $photos = new PhotoModel();
         $main   = $photos->inPlacement('home_main');
         $thumbs = $photos->inPlacement('home_thumb');
 
-        return $this->page('home', 'Home', [
-            'main'   => $main[0] ?? null,
-            'thumbs' => array_slice($thumbs, 0, 4),
-        ]);
-    }
-
-    public function about(): string
-    {
-        return $this->page('about', 'About Us');
-    }
-
-    public function rooms(): string
-    {
-        return $this->page('rooms', 'Our Rooms', ['rooms' => (new RoomModel())->ordered()]);
-    }
-
-    public function gallery(): string
-    {
-        return $this->page('gallery', 'Gallery', ['photos' => (new PhotoModel())->inPlacement('gallery')]);
-    }
-
-    public function contact(): string
-    {
-        return $this->page('contact', 'Contact Us');
-    }
-
-    private function page(string $view, string $title, array $data = []): string
-    {
-        return view('site/' . $view, $data + [
-            'title'   => $title,
-            'active'  => $view,
+        return view('site/onepage', [
+            'title'   => 'Home',
             'content' => (new SettingModel())->content(),
+            'main'    => $main[0] ?? null,
+            'thumbs'  => array_slice($thumbs, 0, 4),
+            'rooms'   => (new RoomModel())->ordered(),
+            'photos'  => $photos->inPlacement('gallery'),
         ]);
+    }
+
+    // The old page addresses still work: they open the one page at that section.
+    public function about()   { return $this->section('about'); }
+    public function rooms()   { return $this->section('rooms'); }
+    public function gallery() { return $this->section('gallery'); }
+    public function contact() { return $this->section('contact'); }
+
+    private function section(string $name)
+    {
+        return redirect()->to(site_url('/') . '#' . $name);
     }
 }

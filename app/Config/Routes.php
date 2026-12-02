@@ -17,6 +17,12 @@ $routes->get('contact', 'Site::contact');
 $routes->get('admin/login', 'Admin\Auth::login');
 $routes->post('admin/login', 'Admin\Auth::attempt');
 
+// Admin panel: password recovery
+$routes->get('admin/forgot', 'Admin\Auth::forgot');
+$routes->post('admin/forgot', 'Admin\Auth::sendReset');
+$routes->get('admin/reset/(:segment)', 'Admin\Auth::reset/$1');
+$routes->post('admin/reset/(:segment)', 'Admin\Auth::resetPassword/$1');
+
 // Admin panel: signed in only
 $routes->group('admin', ['filter' => 'adminauth', 'namespace' => 'App\Controllers\Admin'], static function (RouteCollection $routes) {
     $routes->get('/', 'Dashboard::index');
@@ -37,4 +43,5 @@ $routes->group('admin', ['filter' => 'adminauth', 'namespace' => 'App\Controller
 
     $routes->get('password', 'Password::edit');
     $routes->post('password', 'Password::update');
+    $routes->post('password/email', 'Password::email');
 });

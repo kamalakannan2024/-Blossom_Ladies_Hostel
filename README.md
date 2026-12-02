@@ -27,7 +27,7 @@ PHP 8.5 and MariaDB 12.3 are installed beside the older versions, which are unch
    D:\Development\PHP85\php.exe spark db:seed HostelSeeder
    ```
 
-   The second command prints the `admin` password **once**. Note it down.
+   There is no default admin: the first visit to `/admin/login` asks you to register one (username, email, password). Registration closes once an account exists.
 
 3. Start the site:
 
@@ -38,7 +38,7 @@ PHP 8.5 and MariaDB 12.3 are installed beside the older versions, which are unch
    - Website: http://localhost:8090/
    - Admin panel: http://localhost:8090/admin/login
 
-Forgot the password? Run `D:\Development\PHP85\php.exe spark admin:password admin`.
+Forgot the password? Use **Forgot password?** on the sign-in page; it emails a reset link (needs the `email.*` settings from `.env.example` in `.env`). Without email, run `D:\Development\PHP85\php.exe spark admin:password admin`.
 
 ## Setting up on another computer
 

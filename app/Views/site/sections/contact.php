@@ -1,10 +1,9 @@
-<?= $this->extend('layouts/site') ?>
-<?= $this->section('content') ?>
-
+<div id="contact" class="page-anchor">
 <?php
 $address = text_lines($content['contact_address']);
-$query   = rawurlencode(implode(' ', $address));
-$mapLink = $content['map_url'] !== '' ? $content['map_url'] : 'https://www.google.com/maps/search/?api=1&query=' . $query;
+$defaultMapLink = 'https://www.google.com/maps/place/11%C2%B007%2702.6%22N+77%C2%B019%2753.5%22E/@11.1173765,77.3289397,754m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d11.1173765!4d77.3315146?hl=en';
+$mapLink = $content['map_url'] !== '' ? $content['map_url'] : $defaultMapLink;
+$mapEmbedQuery = '11.1173765,77.3315146';
 $website = preg_replace('#^https?://#i', '', $content['contact_website']);
 ?>
 
@@ -39,11 +38,10 @@ $website = preg_replace('#^https?://#i', '', $content['contact_website']);
                 <span class="key">Location:</span>
                 <a href="<?= esc($mapLink, 'attr') ?>" target="_blank" rel="noopener">View Map</a>
                 <div class="map-box">
-                    <iframe src="https://www.google.com/maps?q=<?= esc($query, 'attr') ?>&amp;output=embed" title="Map showing the hostel" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                    <iframe src="https://www.google.com/maps?q=<?= esc($mapEmbedQuery, 'attr') ?>&amp;output=embed" title="Map showing the hostel" loading="lazy" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </div>
     </div>
 </section>
-
-<?= $this->endSection() ?>
+</div>

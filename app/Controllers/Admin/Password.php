@@ -8,7 +8,22 @@ class Password extends AdminController
 {
     public function edit(): string
     {
-        return $this->render('password', 'Change Password');
+        $admin = (new AdminModel())->find(session()->get('admin_id'));
+
+        return $this->render('password', 'Change Password', ['email' => $admin['email'] ?? '']);
+    }
+
+    public function email()
+    {
+        if (! $this->validate(['email' => ['label' => 'Email', 'rules' => 'required|valid_email|max_length[120]']])) {
+            return redirect()->to('admin/password')->with('error', implode(' ', $this->validator->getErrors()));
+        }
+
+        (new AdminModel())->update(session()->get('admin_id'), [
+            'email' => strtolower((string) $this->request->getPost('email')),
+        ]);
+
+        return redirect()->to('admin/password')->with('success', 'Recovery email saved.');
     }
 
     public function update()

@@ -1,6 +1,4 @@
-<?= $this->extend('layouts/site') ?>
-<?= $this->section('content') ?>
-
+<div id="about" class="page-anchor">
 <section class="section">
     <div class="wrap">
         <p class="label">About Us</p>
@@ -67,5 +65,4 @@
         </ul>
     </div>
 </section>
-
-<?= $this->endSection() ?>
+</div>

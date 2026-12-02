@@ -6,6 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title><?= esc($title) ?> | Blossom Admin</title>
     <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
+    <script src="<?= base_url('assets/js/navigation.js') ?>" defer></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,7 +21,7 @@
 
     <?php $path = trim(uri_string(), '/'); ?>
     <div class="shell">
-        <nav class="sidebar" aria-label="Admin">
+        <nav class="sidebar" aria-label="Admin" data-spa-nav="admin">
             <a href="<?= site_url('admin') ?>" class="<?= $path === 'admin' ? 'active' : '' ?>">Dashboard</a>
             <a href="<?= site_url('admin/rooms') ?>" class="<?= $path === 'admin/rooms' ? 'active' : '' ?>">Rooms &amp; Availability</a>
             <a href="<?= site_url('admin/photos') ?>" class="<?= $path === 'admin/photos' ? 'active' : '' ?>">Photos</a>
@@ -32,7 +33,7 @@
             <a href="<?= site_url('admin/password') ?>" class="<?= $path === 'admin/password' ? 'active' : '' ?>">Change Password</a>
         </nav>
 
-        <main class="main">
+        <main class="main" data-spa-view="admin" tabindex="-1">
             <h1><?= esc($title) ?></h1>
             <?= view('admin/alerts') ?>
             <?= $this->renderSection('content') ?>

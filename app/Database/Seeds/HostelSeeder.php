@@ -12,16 +12,9 @@ class HostelSeeder extends Seeder
 {
     public function run()
     {
+        // Admin accounts are provisioned outside the public website.
         if ($this->db->table('admins')->countAllResults() === 0) {
-            $password = bin2hex(random_bytes(6));
-            $this->db->table('admins')->insert([
-                'username'      => 'admin',
-                'password_hash' => password_hash($password, PASSWORD_DEFAULT),
-            ]);
-            CLI::write('Admin account created.', 'green');
-            CLI::write('  Username: admin');
-            CLI::write('  Password: ' . $password);
-            CLI::write('Note this password now and change it after signing in.', 'yellow');
+            CLI::write('No admin account exists. Provision an admin account before signing in.', 'yellow');
         }
 
         if ($this->db->table('rooms')->countAllResults() === 0) {
