@@ -36,6 +36,7 @@
     <?php if ($callNumber !== ''): ?>
         <a class="call-fab" href="tel:<?= esc($callNumber, 'attr') ?>" aria-label="Call us: <?= esc($content['contact_phone'], 'attr') ?>" title="Call us" data-spa-ignore>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+            <span>Call Us</span>
         </a>
     <?php endif ?>
 
