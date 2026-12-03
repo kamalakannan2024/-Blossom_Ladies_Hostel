@@ -40,9 +40,42 @@
         </a>
     <?php endif ?>
 
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div>
+                <p class="footer-brand"><strong>BLOSSOM</strong> Ladies Hostel</p>
+                <p>A Place to Stay, A Space to Grow, A Home to Blossom.<br>Your Safety Is Our Promise, Your Comfort Is Our Priority.</p>
+            </div>
+
+            <nav aria-label="Footer">
+                <h2>Quick Links</h2>
+                <ul>
+                    <?php foreach (['home' => 'Home', 'about' => 'About Us', 'rooms' => 'Our Rooms', 'gallery' => 'Gallery', 'contact' => 'Contact Us'] as $key => $label): ?>
+                        <li><a href="<?= site_url('/') ?>#<?= $key ?>"><?= $label ?></a></li>
+                    <?php endforeach ?>
+                </ul>
+            </nav>
+
+            <div>
+                <h2>Get in Touch</h2>
+                <?php if ($callNumber !== ''): ?>
+                    <p>Phone: <a href="tel:<?= esc($callNumber, 'attr') ?>"><?= esc($content['contact_phone']) ?></a></p>
+                <?php endif ?>
+                <address>
+                    <?php foreach (text_lines($content['contact_address'] ?? '') as $line): ?>
+                        <?= esc($line) ?><br>
+                    <?php endforeach ?>
+                </address>
+            </div>
+        </div>
+        <p class="footer-copy">&copy; <?= date('Y') ?> Blossom Ladies Hostel. All rights reserved.</p>
+    </footer>
+
     <dialog class="gallery-lightbox" id="photo-lightbox" aria-label="Photo viewer">
         <button class="gallery-lightbox-close" type="button" aria-label="Close photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" /></svg></button>
+        <button class="gallery-arrow gallery-arrow-prev" type="button" aria-label="Previous photo" hidden><svg viewBox="0 0 16 24" aria-hidden="true"><path d="m11 3-7 9 7 9" /></svg></button>
         <img src="" alt="">
+        <button class="gallery-arrow gallery-arrow-next" type="button" aria-label="Next photo" hidden><svg viewBox="0 0 16 24" aria-hidden="true"><path d="m5 3 7 9-7 9" /></svg></button>
     </dialog>
 </body>
 </html>
