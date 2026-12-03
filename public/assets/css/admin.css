@@ -106,3 +106,63 @@ input::placeholder { color: #9a9aa5; }
     .auth-panel { clip-path: none; background: none; padding: 16px; }
     .auth-card { margin-left: 0; }
 }
+
+/*
+ * Admin panel theme, matching the website: pink, grey text, Calibri.
+ * Everything is scoped to body.admin so the sign-in pages are not affected.
+ */
+@font-face { font-family: "Carlito"; src: url("../fonts/Carlito-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Carlito"; src: url("../fonts/Carlito-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+.admin { --grey: #666; --line: #f4dce8; font: 16px/1.5 Calibri, "Carlito", Arial, sans-serif; color: var(--grey); background: #fff7fb; }
+
+.admin h1, .admin h2 { font-family: Arial, Helvetica, sans-serif; color: var(--grey); }
+.admin h1 { font-size: 26px; margin-bottom: 22px; }
+.admin h2 { font-size: 19px; margin-bottom: 18px; }
+.admin h1::after, .admin h2::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 8px; border-radius: 4px; background: var(--pink); }
+.admin h2::after { width: 36px; height: 3px; }
+
+.admin .topbar { position: sticky; top: 0; z-index: 10; min-height: 64px; font-family: Arial, Helvetica, sans-serif; box-shadow: 0 2px 12px rgba(255, 0, 127, .25); }
+.admin .topbar a { color: #fff; }
+.admin .topbar > a { font-size: 20px; }
+
+.admin .shell { grid-template-columns: 250px minmax(0, 1fr); min-height: calc(100vh - 64px); }
+.admin .sidebar { padding: 16px 12px; border-right: 1px solid var(--line); }
+.admin .sidebar a { margin-bottom: 4px; padding: 9px 14px; border: 0; border-radius: 10px; color: var(--grey); transition: background .2s, color .2s; }
+.admin .sidebar a:hover { color: var(--pink); background: #fff0f7; }
+.admin .sidebar a.active { color: #fff; background: var(--pink); box-shadow: 0 4px 12px rgba(255, 0, 127, .25); }
+.admin .sidebar .group { padding: 16px 14px 6px; color: #999; text-transform: uppercase; letter-spacing: .06em; }
+
+.admin .panel { padding: 24px; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 6px 20px rgba(255, 0, 127, .07); }
+.admin .stats .panel { border-top: 4px solid var(--pink); transition: transform .2s, box-shadow .2s; }
+.admin .stats .panel:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(255, 0, 127, .14); }
+.admin .stats strong { font-size: 38px; line-height: 1.2; }
+.admin .item { color: var(--grey); }
+.admin .status { margin-left: 6px; color: #15803d; }
+.admin .status.is-full { color: #d60000; }
+.admin .muted { margin-top: 10px; color: #888; font-size: 14px; }
+
+.admin label { color: var(--grey); font-weight: 700; }
+.admin input, .admin select, .admin textarea, .admin option { color: var(--grey); }
+.admin input[type=text], .admin input[type=email], .admin input[type=password], .admin input[type=number], .admin input[type=url], .admin input[type=file], .admin select, .admin textarea {
+    padding: 10px 12px; border-color: #ecd3e0; border-radius: 8px; transition: border-color .2s, box-shadow .2s;
+}
+.admin input:focus, .admin select:focus, .admin textarea:focus { outline: 0; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255, 0, 127, .15); }
+.admin input::file-selector-button { margin-right: 10px; padding: 3px 12px; border: 1px solid var(--pink); border-radius: 6px; background: #fff0f7; color: var(--pink); font: inherit; cursor: pointer; }
+
+.admin .btn { padding: 9px 20px; border-radius: 8px; font-weight: 700; transition: transform .15s, box-shadow .2s, filter .2s; }
+.admin .btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(255, 0, 127, .25); }
+.admin .btn-danger { background: #fff; border-color: #d60000; color: #d60000; }
+.admin .topbar .btn { background: #fff; border-color: #fff; color: var(--pink); }
+
+.admin .photo { border-color: var(--line); border-radius: 12px; background: #fff; transition: box-shadow .2s; }
+.admin .photo:hover { box-shadow: 0 8px 22px rgba(255, 0, 127, .13); }
+.admin .photo img { border-radius: 8px; }
+.admin .alert { border-left: 4px solid currentColor; border-radius: 8px; }
+
+@media (max-width: 720px) {
+    .admin .shell { grid-template-columns: 1fr; align-content: start; }
+    .admin .sidebar { padding: 8px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .admin .sidebar a { margin: 0; padding: 7px 10px; }
+    .admin .panel { padding: 16px; }
+}

@@ -10,7 +10,7 @@
 <div class="panel">
     <h2>Current availability</h2>
     <?php foreach ($rooms as $room): ?>
-        <p class="item"><?= esc($room['sharing']) ?> sharing rooms: <strong><?= $room['is_available'] ? 'Available' : 'Not Available' ?></strong></p>
+        <p class="item"><?= esc($room['sharing']) ?> sharing rooms: <strong class="status<?= $room['is_available'] ? '' : ' is-full' ?>"><?= $room['is_available'] ? 'Available' : 'Not Available' ?></strong></p>
     <?php endforeach ?>
     <p><a class="btn" href="<?= site_url('admin/rooms') ?>">Update availability</a></p>
 </div>

@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
     <script src="<?= base_url('assets/js/navigation.js') ?>" defer></script>
 </head>
-<body>
+<body class="admin">
     <header class="topbar">
         <a href="<?= site_url('admin') ?>"><strong>BLOSSOM</strong> Admin Panel</a>
         <div class="actions">
