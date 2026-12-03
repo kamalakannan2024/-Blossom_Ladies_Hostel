@@ -20,7 +20,7 @@ class SiteContent extends BaseConfig
     public bool $showLoginButton = false;
 
     /**
-     * @var array<string, array{title: string, fields: array<string, array{0: string, 1: string, 2: string}>}>
+     * @var array<string, array{title: string, sections?: array<string, string>, fields: array<string, array{0: string, 1: string, 2: string}>}>
      *                      group => [title, key => [label, type, default]]
      */
     public array $groups = [
@@ -33,39 +33,31 @@ class SiteContent extends BaseConfig
         ],
         'about' => [
             'title'  => 'About Us',
+            // Sub-headings shown on the edit form, keyed by the first field of each part.
+            'sections' => [
+                'about_heading'    => 'Introduction & Room Facilities',
+                'food_heading'     => 'Homely Food',
+                'location_heading' => 'Location & Neighbourhood',
+                'why_heading'      => 'Why Choose Us',
+            ],
             'fields' => [
                 'about_heading'       => ['Heading', 'text', 'BLOSSOM Ladies Hostel'],
                 'about_text'          => ['Introduction (blank line between paragraphs)', 'textarea', "Welcome to Blossom Ladies Hostel, where comfort, safety, convenience and homely care come together. We offer a pleasant, spacious and welcoming environment for women looking for a comfortable place to stay.\n\nWhether you are a student or a working professional, Blossom Ladies Hostel provides a homely atmosphere where you can enjoy peaceful living, comfortable accommodation and delicious home-style food."],
                 'facilities_heading'  => ['Facilities heading', 'text', 'Room Facilities'],
                 'facilities_points'   => ['Facilities (one per line)', 'list', "Spacious and comfortable rooms.\nAttached bathroom in every room.\nClean and pleasant surroundings.\nSafe and secure accommodation.\nConvenient living environment.\nFriendly and homely atmosphere.\nCCTV Surveillance for safety and security.\nWi-Fi Connectivity.\nWashing Machine Facility."],
-            ],
-        ],
-        'food' => [
-            'title'  => 'Homely Food',
-            'fields' => [
                 'food_heading' => ['Heading', 'text', 'Homely Food – Just Like Home!'],
                 'food_text'    => ['Introduction', 'textarea', 'At Blossom Ladies Hostel, we provide homely food with both vegetarian and non-vegetarian options.'],
                 'food_points'  => ['Points (one per line)', 'list', "Freshly prepared home-style meals.\nVegetarian food options.\nNon-vegetarian food options.\nTasty and wholesome meals.\nComfortable dining atmosphere.\nMilk provided as part of the food facilities."],
-            ],
-        ],
-        'location' => [
-            'title'  => 'Location & Neighbourhood',
-            'fields' => [
                 'location_heading' => ['Heading', 'text', 'Convenient Location & Pleasant Neighbourhood'],
                 'location_text'    => ['Introduction', 'textarea', 'Location matters when choosing a place to stay. Blossom Ladies Hostel is situated in a decent and convenient neighbourhood, making everyday life easier and more comfortable.'],
                 'location_points'  => ['Points (one per line)', 'list', "Convenient connectivity for daily commuting.\nLocated in a pleasant residential locality.\nShops and essential stores available nearby.\nEasy access to everyday amenities.\nConvenient access to public transport and other facilities.\n24×7 hospitals and medical facilities available nearby for emergency and healthcare needs."],
                 'location_outro'   => ['Closing line', 'textarea', 'Everything you need for comfortable day-to-day living is within convenient reach.'],
-            ],
-        ],
-        'why' => [
-            'title'  => 'Why Choose Us',
-            'fields' => [
                 'why_heading' => ['Heading', 'text', 'Why Choose Blossom Ladies Hostel?'],
                 'why_points'  => ['Points (one per line, written as "Title: description")', 'list', "Safety: A safe and secure environment for women, supported by CCTV surveillance.\nComfort: Spacious rooms with attached bathrooms for relaxed living.\nConvenience: Flexible accommodation options with essential facilities.\nHomely Food: Delicious vegetarian and non-vegetarian meals, including milk.\nConnectivity: Wi-Fi and convenient commuting facilities.\nPrime Location: Pleasant locality with nearby shops and essential amenities.\nMedical Facilities: 24×7 hospital facilities available nearby.\nCare: A friendly atmosphere where you feel at home."],
             ],
         ],
         'rooms' => [
-            'title'  => 'Our Rooms & Gallery Text',
+            'title'  => 'Our Rooms & Gallery',
             'fields' => [
                 'rooms_heading'   => ['Rooms heading', 'text', 'Accommodation'],
                 'rooms_text'      => ['Rooms introduction', 'textarea', 'We offer spacious and comfortable rooms to suit different accommodation needs.'],

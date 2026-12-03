@@ -26,6 +26,15 @@ class Content extends AdminController
         foreach ($this->group($group)['fields'] as $key => [$label, $type]) {
             $value = trim((string) $this->request->getPost($key));
 
+            // Every field must be filled in, except the optional map link.
+            if ($value === '' && $key !== 'map_url') {
+                $errors[] = $label . ' is required.';
+            } elseif ($key === 'contact_phone' && ! preg_match('/^\+?[0-9 ()-]{7,20}$/', $value)) {
+                $errors[] = 'Enter a valid phone number.';
+            } elseif ($key === 'contact_website' && ! preg_match('#^(https?://)?[a-z0-9-]+(\.[a-z0-9-]+)+(/\S*)?$#i', $value)) {
+                $errors[] = 'Enter a valid web site address.';
+            }
+
             if (mb_strlen($value) > 5000) {
                 $errors[] = $label . ' is too long (5000 characters at most).';
             }

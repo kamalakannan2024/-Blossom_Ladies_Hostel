@@ -11,20 +11,16 @@
             <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp" required>
         </div>
         <div class="field">
-            <label for="title">Description</label>
-            <input type="text" id="title" name="title" maxlength="100">
-        </div>
-        <div class="field">
             <label for="placement">Show on</label>
             <?= form_dropdown('placement', $placements, 'gallery', ['id' => 'placement']) ?>
         </div>
         <div class="field">
             <label for="sort_order">Display order</label>
-            <input type="number" id="sort_order" name="sort_order" value="0">
+            <input type="number" id="sort_order" name="sort_order" value="0" min="0" max="999" step="1" required>
         </div>
         <button type="submit" class="btn">Upload</button>
     <?= form_close() ?>
-    <p class="muted">Lower display order numbers are shown first. For the large home picture, only the first one is used.</p>
+    <p class="muted">Lower display order numbers are shown first.</p>
 </div>
 
 <?php foreach ($placements as $placement => $name): ?>
@@ -39,13 +35,10 @@
                     <img src="<?= base_url($photo['image']) ?>" alt="<?= esc($photo['title'], 'attr') ?>">
                     <?= form_open('admin/photos/' . $photo['id']) ?>
                         <div class="field">
-                            <input type="text" name="title" maxlength="100" value="<?= esc($photo['title'], 'attr') ?>" aria-label="Description" placeholder="Description">
-                        </div>
-                        <div class="field">
                             <?= form_dropdown('placement', $placements, $photo['placement'], ['aria-label' => 'Show on']) ?>
                         </div>
                         <div class="field">
-                            <input type="number" name="sort_order" value="<?= esc($photo['sort_order'], 'attr') ?>" aria-label="Display order">
+                            <input type="number" name="sort_order" value="<?= esc($photo['sort_order'], 'attr') ?>" aria-label="Display order" min="0" max="999" step="1" required>
                         </div>
                         <button type="submit" class="btn">Save</button>
                     <?= form_close() ?>

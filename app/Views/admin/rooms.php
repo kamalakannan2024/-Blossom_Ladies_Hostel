@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
 
-<div class="panel">
+<div class="panel room-types">
     <h2>Room types</h2>
     <?php if ($rooms === []): ?>
         <p class="muted">No room types yet. Add one below.</p>
@@ -12,7 +12,7 @@
             <?= form_open('admin/rooms/' . $room['id'], ['class' => 'row']) ?>
                 <div class="field">
                     <label for="sharing-<?= $room['id'] ?>">Persons sharing</label>
-                    <input type="number" id="sharing-<?= $room['id'] ?>" name="sharing" min="1" max="50" value="<?= esc($room['sharing'], 'attr') ?>" required>
+                    <input type="number" id="sharing-<?= $room['id'] ?>" name="sharing" min="1" max="50" step="1" value="<?= esc($room['sharing'], 'attr') ?>" required>
                 </div>
                 <div class="field">
                     <label for="available-<?= $room['id'] ?>">Availability</label>
@@ -23,7 +23,7 @@
                 </div>
                 <div class="field">
                     <label for="order-<?= $room['id'] ?>">Display order</label>
-                    <input type="number" id="order-<?= $room['id'] ?>" name="sort_order" value="<?= esc($room['sort_order'], 'attr') ?>">
+                    <input type="number" id="order-<?= $room['id'] ?>" name="sort_order" value="<?= esc($room['sort_order'], 'attr') ?>" min="0" max="999" step="1" required>
                 </div>
                 <button type="submit" class="btn">Save</button>
             <?= form_close() ?>
@@ -39,7 +39,7 @@
     <?= form_open('admin/rooms', ['class' => 'row']) ?>
         <div class="field">
             <label for="new-sharing">Persons sharing</label>
-            <input type="number" id="new-sharing" name="sharing" min="1" max="50" required>
+            <input type="number" id="new-sharing" name="sharing" min="1" max="50" step="1" required>
         </div>
         <div class="field">
             <label for="new-available">Availability</label>
@@ -50,7 +50,7 @@
         </div>
         <div class="field">
             <label for="new-order">Display order</label>
-            <input type="number" id="new-order" name="sort_order" value="<?= count($rooms) + 1 ?>">
+            <input type="number" id="new-order" name="sort_order" value="<?= max([0, ...array_column($rooms, 'sort_order')]) + 1 ?>" min="0" max="999" step="1" required>
         </div>
         <button type="submit" class="btn">Add</button>
     <?= form_close() ?>

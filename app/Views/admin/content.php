@@ -3,14 +3,18 @@
 
 <div class="panel">
     <?= form_open('admin/content/' . $group) ?>
+        <?php $sections = config('SiteContent')->groups[$group]['sections'] ?? []; ?>
         <?php foreach ($fields as $key => [$label, $type]): ?>
+            <?php if (isset($sections[$key])): ?>
+                <h2><?= esc($sections[$key]) ?></h2>
+            <?php endif ?>
             <div class="field">
                 <label for="<?= $key ?>"><?= esc($label) ?></label>
                 <?php $value = old($key, $content[$key], false); ?>
                 <?php if ($type === 'textarea' || $type === 'list'): ?>
-                    <textarea id="<?= $key ?>" name="<?= $key ?>" rows="<?= $type === 'list' ? max(4, count(text_lines($value)) + 1) : 6 ?>"><?= esc($value) ?></textarea>
+                    <textarea id="<?= $key ?>" name="<?= $key ?>" maxlength="5000" required rows="<?= $type === 'list' ? max(4, count(text_lines($value)) + 1) : 6 ?>"><?= esc($value) ?></textarea>
                 <?php else: ?>
-                    <input type="<?= $type === 'url' ? 'url' : 'text' ?>" id="<?= $key ?>" name="<?= $key ?>" value="<?= esc($value, 'attr') ?>">
+                    <input type="<?= $type === 'url' ? 'url' : 'text' ?>" id="<?= $key ?>" name="<?= $key ?>" value="<?= esc($value, 'attr') ?>" maxlength="5000"<?= $key === 'map_url' ? '' : ' required' ?><?= $key === 'contact_phone' ? ' pattern="\+?[0-9 \(\)\-]{7,20}" title="Enter a valid phone number"' : '' ?>>
                 <?php endif ?>
             </div>
         <?php endforeach ?>

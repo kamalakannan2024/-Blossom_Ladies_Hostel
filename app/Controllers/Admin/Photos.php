@@ -29,6 +29,7 @@ class Photos extends AdminController
             ],
             'title'     => 'permit_empty|max_length[100]',
             'placement' => 'required|in_list[' . implode(',', array_keys(PhotoModel::PLACEMENTS)) . ']',
+            'sort_order' => ['label' => 'Display order', 'rules' => 'required|is_natural|less_than_equal_to[999]'],
         ];
 
         if (! $this->validate($rules)) {
@@ -54,6 +55,7 @@ class Photos extends AdminController
         $rules = [
             'title'     => 'permit_empty|max_length[100]',
             'placement' => 'required|in_list[' . implode(',', array_keys(PhotoModel::PLACEMENTS)) . ']',
+            'sort_order' => ['label' => 'Display order', 'rules' => 'required|is_natural|less_than_equal_to[999]'],
         ];
 
         if (! $this->validate($rules)) {
@@ -61,7 +63,6 @@ class Photos extends AdminController
         }
 
         (new PhotoModel())->update($id, [
-            'title'      => trim((string) $this->request->getPost('title')),
             'placement'  => $this->request->getPost('placement'),
             'sort_order' => (int) $this->request->getPost('sort_order'),
         ]);
