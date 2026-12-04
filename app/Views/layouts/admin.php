@@ -9,6 +9,7 @@
     <script src="<?= base_url('assets/js/navigation.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/confirm-popup.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/auth.js') ?>" defer></script>
+    <script src="<?= base_url('assets/js/admin-menu.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/password-rules.js') ?>" defer></script>
 </head>
 <body class="admin">
@@ -19,7 +20,7 @@
             <img src="<?= base_url('assets/img/logo-flowers.jpg') ?>" alt="">
             <span><strong>BLOSSOM Ladies Hostel</strong><small>Admin Panel</small></span>
         </a>
-        <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">&#9776;</label>
+        <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span class="icon-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="4.6" rx="2.3"/><rect x="3" y="9.7" width="18" height="4.6" rx="2.3"/><rect x="3" y="16.4" width="18" height="4.6" rx="2.3"/></svg></span><span class="icon-close">&#10005;</span></label>
         <div class="actions">
             <a href="<?= site_url('/') ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>View Website</a>
             <?= form_open('admin/logout') ?>
