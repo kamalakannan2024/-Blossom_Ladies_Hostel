@@ -27,32 +27,40 @@ class Auth extends AdminController
         }
 
         $email = strtolower(trim((string) $this->request->getPost('email')));
-        $admin = $email === '' ? null : (new AdminModel())->where('email', $email)->first();
 
-        if ($admin !== null) {
-            $token = bin2hex(random_bytes(32));
-            $db    = db_connect();
-
-            $db->table('password_resets')->where('admin_id', $admin['id'])->delete();
-            $db->table('password_resets')->insert([
-                'admin_id'   => $admin['id'],
-                'token_hash' => hash('sha256', $token),
-                'expires_at' => date('Y-m-d H:i:s', time() + 3600),
-            ]);
-
-            $mail = service('email');
-            $mail->setTo($admin['email']);
-            $mail->setSubject('Reset your Blossom admin password');
-            $mail->setMessage("Hello {$admin['username']},\n\nUse this link to set a new password (valid for 1 hour):\n"
-                . site_url('admin/reset/' . $token)
-                . "\n\nIf you did not ask for this, you can ignore this email.");
-
-            if (! $mail->send(false)) {
-                log_message('error', 'Password reset email could not be sent: ' . $mail->printDebugger(['headers']));
-            }
+        if (! service('validation')->check($email, 'required|valid_email|max_length[120]')) {
+            return redirect()->to('admin/forgot')->withInput()->with('error', 'Enter a valid email address, such as name@example.com.');
         }
 
-        // Same answer whether or not the email exists, so it cannot be used to find accounts.
+        $admin = (new AdminModel())->where('email', $email)->first();
+
+        if ($admin === null) {
+            return redirect()->to('admin/forgot')->withInput()->with('error', 'This email does not match the admin account.');
+        }
+
+        $token = bin2hex(random_bytes(32));
+        $db    = db_connect();
+
+        $db->table('password_resets')->where('admin_id', $admin['id'])->delete();
+        $db->table('password_resets')->insert([
+            'admin_id'   => $admin['id'],
+            'token_hash' => hash('sha256', $token),
+            'expires_at' => date('Y-m-d H:i:s', time() + 3600),
+        ]);
+
+        $mail = service('email');
+        $mail->setTo($admin['email']);
+        $mail->setSubject('Reset your Blossom admin password');
+        $mail->setMessage("Hello {$admin['username']},\n\nUse this link to set a new password (valid for 1 hour):\n"
+            . site_url('admin/reset/' . $token)
+            . "\n\nIf you did not ask for this, you can ignore this email.");
+
+        if (! $mail->send(false)) {
+            log_message('error', 'Password reset email could not be sent: ' . $mail->printDebugger(['headers']));
+
+            return redirect()->to('admin/forgot')->withInput()->with('error', 'The reset email could not be sent. Please try again later.');
+        }
+
         return redirect()->to('admin/forgot')->with('success', 'If that email belongs to an admin account, a reset link has been sent. It is valid for 1 hour.');
     }
 

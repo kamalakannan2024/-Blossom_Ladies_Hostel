@@ -15,7 +15,7 @@
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show menu">
     <header class="topbar">
         <a class="brand" href="<?= site_url('admin') ?>">
-            <img src="<?= base_url('assets/img/flowers.jpg') ?>" alt="">
+            <img src="<?= base_url('assets/img/logo-flowers.jpg') ?>" alt="">
             <span><strong>BLOSSOM Ladies Hostel</strong><small>Admin Panel</small></span>
         </a>
         <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">&#9776;</label>
