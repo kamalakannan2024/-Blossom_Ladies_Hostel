@@ -228,8 +228,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #333; outline-offset:
     .room-caption { font-size: 16pt; line-height: 1.1; }
     .room-status, .room.is-full .room-status { min-height: 28px; height: auto; font-size: 16pt; }
 
-    .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; gap: 16px; margin: 24px 0 0; }
-    .gallery-side { display: none; }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 240px; gap: 16px; margin: 24px 0 0; }
+    .gallery-feature { grid-column: 1 / -1; order: -1; }
     .gallery-arrow-prev { left: 10px; }
     .gallery-arrow-next { right: 10px; }
 
@@ -253,7 +253,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #333; outline-offset:
 
 /* One-page site: each menu item scrolls to its section, clear of the sticky header. */
 .page-anchor { min-height: calc(100vh - calc(var(--u) * 52)); scroll-margin-top: calc(var(--u) * 52); }
-@media (max-width: 900px) { .page-anchor { scroll-margin-top: 52px; } }
+@media (max-width: 900px) { .page-anchor { min-height: 0; scroll-margin-top: 52px; } }
 
 /* Footer */
 .site-footer { background: var(--pink); color: #fff; padding: 25px 0 16px; font-size: 20px; line-height: 1.6; }
@@ -267,7 +267,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #333; outline-offset:
 .site-footer a:focus-visible { outline-color: #fff; }
 .footer-copy { margin: 24px 16px 0; padding-top: 16px; border-top: 1px solid #fff; text-align: center; font-size: 14px; }
 .call-fab { border: 2px solid #fff; }
-@media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr; gap: 20px; } .site-footer { padding-bottom: 84px; } }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; } .footer-grid > div:first-child { grid-column: 1 / -1; } .footer-grid > div:last-child { overflow-wrap: anywhere; } .site-footer { padding: 15px 0 20px; } .footer-brand { margin-top: 0; } .footer-copy { padding-right: 76px; } }
 
 /* Desktop: footer starts in line with the header brand, with Quick Links centred on the page. */
 @media (min-width: 901px) {
@@ -334,3 +334,94 @@ a:focus-visible, button:focus-visible { outline: 2px solid #333; outline-offset:
     html { scroll-behavior: auto; }
     .site-nav { transition: none; }
 }
+
+/* Phones and tablets: copyright on one centred line, with a smaller call button kept clear of it. */
+@media (max-width: 900px) {
+    .footer-copy { margin: 20px 8px 0; padding-right: 0; border-top: 2px solid #fff; white-space: nowrap; font-size: min(11px, 2.9vw); }
+    a.call-fab { right: 12px; width: 44px; height: 44px; }
+    a.call-fab:hover, a.call-fab:focus-visible { width: 112px; }
+}
+
+/* Phone and tablet header, menu and home screen. */
+.brand-flower, .nav-icon, .icon-close { display: none; }
+@media (max-width: 900px) {
+    .site-header .wrap { padding: 0 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+    .brand-flower { display: block; width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: #fff; }
+    .brand strong { display: block; font: 400 22px/1 "Bookman Old Style", Bookman, Georgia, serif; letter-spacing: .04em; }
+    .brand-sub { display: block; margin-top: 3px; font-size: 13px; line-height: 1.1; }
+    .nav-toggle:checked + .nav-toggle-label .icon-open { display: none; }
+    .nav-toggle:checked + .nav-toggle-label .icon-close { display: inline; }
+
+    .site-nav { align-items: stretch; margin: 0 -12px; width: calc(100% + 24px); padding: 0 12px; }
+    .nav-toggle:checked ~ .site-nav { padding-bottom: 12px; }
+    .site-nav a:not(.login-button) { display: flex; align-items: center; gap: 12px; padding: 11px 10px; border-bottom: 1px solid rgba(255, 255, 255, .25); }
+    .site-nav a:not(.login-button)::after { display: none; }
+    .site-nav a[aria-current="page"] { border-radius: 6px; background: rgba(255, 255, 255, .22); }
+    .nav-icon { display: block; width: 18px; height: 18px; }
+
+    .hero-title { padding-top: 16px; font-size: clamp(21px, 7vw, 32px); }
+    .hero-grid { margin-top: 14px; }
+    .logo-card { max-width: 340px; padding-bottom: 8px; border-radius: 10px; }
+    .logo-card > img { width: 100%; height: min(58vw, 240px); object-fit: cover; object-position: center; }
+
+    a.call-fab { border-radius: 26px; }
+}
+
+/* The open phone menu floats over the page, so closing it never shifts the section just scrolled to. */
+@media (max-width: 900px) {
+    .site-header .site-nav { position: absolute; top: 100%; left: 0; width: 100%; margin: 0; background-color: var(--pink); }
+    .page-anchor { scroll-margin-top: 62px; }
+}
+
+/* Gallery on phones and tablets: flower, photo, flower in one row, in the large-screen proportions. */
+@media (max-width: 900px) {
+    .gallery-grid { grid-template-columns: minmax(0, 185fr) minmax(0, 284fr) minmax(0, 184fr); grid-auto-rows: calc((min(100vw, 760px) - 48px) * .27); gap: 8px; }
+    .gallery-feature { grid-column: auto; order: 0; }
+    .gallery-arrow { width: 24px; height: 32px; }
+    .gallery-feature .gallery-arrow-prev { left: 4px; }
+    .gallery-feature .gallery-arrow-next { right: 4px; }
+    .gallery-arrow svg { width: 11px; height: 16px; }
+    .gallery-lightbox .gallery-arrow { width: 40px; height: 48px; }
+    .gallery-lightbox .gallery-arrow svg { width: 16px; height: 24px; }
+}
+
+/* Smaller flower pictures on phones and tablets, leaving more room for the photo. */
+@media (max-width: 900px) {
+    .gallery-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr); }
+    .gallery-side { align-self: center; height: 70%; }
+}
+
+/* Raised, glossy menu button on phones and tablets, in the theme pink. */
+@media (max-width: 900px) {
+    .nav-toggle-label {
+        display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 15px;
+        background: linear-gradient(145deg, #ff52a8, var(--pink) 55%, #e00070);
+        box-shadow: inset 0 2px 2px rgba(255, 255, 255, .55), inset 0 -3px 5px rgba(120, 0, 60, .35), 0 3px 8px rgba(110, 0, 55, .4);
+    }
+    .icon-open svg { display: block; width: 24px; height: 24px; }
+    .nav-toggle:focus-visible + .nav-toggle-label { outline-offset: 2px; }
+}
+
+/* Icons beside the Contact Us field labels. */
+.contact-icon { display: inline-block; width: 1em; height: 1em; margin-right: .4em; vertical-align: -.12em; color: var(--pink); }
+
+/* Footer icons: beside each quick link, the phone number and the address. */
+.footer-icon { display: inline-block; flex: none; width: 1em; height: 1em; margin-right: .5em; vertical-align: -.12em; }
+.footer-address { display: flex; align-items: flex-start; }
+.footer-address .footer-icon { margin-top: .3em; }
+.site-footer a[href^="tel:"] { white-space: nowrap; }
+
+/* The flower logo beside the name, on every screen size. */
+.brand { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.brand-flower { display: block; width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: #fff; }
+
+
+/* Large screens: logo closer to the left edge. */
+@media (min-width: 901px) { .site-header .wrap { padding-left: 24px; } }
+
+/* Flower divider under the home heading, on every screen size. */
+.hero-title::after { content: "\273F"; display: block; width: min(420px, 78%); margin: 6px auto 0; color: var(--pink); font-size: 16px; line-height: 1; -webkit-text-stroke: 0; background: linear-gradient(var(--grey), var(--grey)) left / 42% 1px no-repeat, linear-gradient(var(--grey), var(--grey)) right / 42% 1px no-repeat; }
+
+/* Tablets and other tall or touch screens: sections are only as tall as their content. */
+@media (orientation: portrait), (hover: none) { .page-anchor { min-height: 0; } }

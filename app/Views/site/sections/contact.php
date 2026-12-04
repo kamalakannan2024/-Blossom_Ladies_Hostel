@@ -20,13 +20,13 @@ $website = preg_replace('#^https?://#i', '', $content['contact_website']);
 
         <div class="contact-grid">
             <dl>
-                <div><dt>Contact Person:</dt> <dd><?= esc($content['contact_person']) ?></dd></div>
-                <div><dt>Phone:</dt> <dd><a href="tel:<?= esc(preg_replace('/[^0-9+]/', '', $content['contact_phone']), 'attr') ?>"><?= esc($content['contact_phone']) ?></a></dd></div>
-                <div><dt>Web Site:</dt> <dd><a href="https://<?= esc($website, 'attr') ?>"><?= esc($website) ?></a></dd></div>
+                <div><dt><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></svg>Contact Person:</dt> <dd><?= esc($content['contact_person']) ?></dd></div>
+                <div><dt><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Phone:</dt> <dd><a href="tel:<?= esc(preg_replace('/[^0-9+]/', '', $content['contact_phone']), 'attr') ?>"><?= esc($content['contact_phone']) ?></a></dd></div>
+                <div><dt><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-8 10c0-.7.1-1.4.3-2L9 14.8V16a2 2 0 0 0 2 2v1.9A8 8 0 0 1 4 12zm13.9 5.4A2 2 0 0 0 16 16h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.4a8 8 0 0 1 2.9 12.8z"/></svg>Web Site:</dt> <dd><a href="https://<?= esc($website, 'attr') ?>"><?= esc($website) ?></a></dd></div>
             </dl>
 
             <div>
-                <span class="key">Address:</span>
+                <span class="key"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>Address:</span>
                 <address>
                     <?php foreach ($address as $line): ?>
                         <?= esc($line) ?><br>
@@ -35,7 +35,7 @@ $website = preg_replace('#^https?://#i', '', $content['contact_website']);
             </div>
 
             <div>
-                <span class="key">Location:</span>
+                <span class="key"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z"/></svg>Location:</span>
                 <a href="<?= esc($mapLink, 'attr') ?>" target="_blank" rel="noopener">View Map</a>
                 <div class="map-box">
                     <iframe src="https://www.google.com/maps?q=<?= esc($mapEmbedQuery, 'attr') ?>&amp;output=embed" title="Map showing the hostel" loading="lazy" referrerpolicy="no-referrer"></iframe>

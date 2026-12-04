@@ -12,14 +12,23 @@
 <body>
     <header class="site-header">
         <div class="wrap">
-            <a class="brand" href="<?= site_url('/') ?>#home"><strong>BLOSSOM</strong> Ladies Hostel</a>
+            <a class="brand" href="<?= site_url('/') ?>#home"><img class="brand-flower" src="<?= base_url('assets/img/logo-flowers.jpg') ?>" alt=""><span><strong>BLOSSOM</strong> <span class="brand-sub">Ladies Hostel</span></span></a>
 
             <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show menu">
-            <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">&#9776;</label>
+            <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span class="icon-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="4.6" rx="2.3"/><rect x="3" y="9.7" width="18" height="4.6" rx="2.3"/><rect x="3" y="16.4" width="18" height="4.6" rx="2.3"/></svg></span><span class="icon-close">&#10005;</span></label>
 
             <nav class="site-nav" aria-label="Main" data-spa-nav="site">
+                <?php
+                $navIcons = [
+                    'home'    => 'M12 3 2 12h3v8h5v-6h4v6h5v-8h3z',
+                    'about'   => 'M12 2 2 7v2h20V7zM4 11v7h3v-7zm6.500 0v7h3v-7zM17 11v7h3v-7zM2 20v2h20v-2z',
+                    'rooms'   => 'M2 5h2v9h8V7h6a4 4 0 0 1 4 4v8h-2v-3H4v3H2zm6 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
+                    'gallery' => 'M3 3h18v18H3zm2 2v14h14V5zm1 12 4-5 3 3 2-2 3 4z',
+                    'contact' => 'M2 5h20v14H2zm2 2v1l8 5 8-5V7l-8 5z',
+                ];
+                ?>
                 <?php foreach (['home' => 'HOME', 'about' => 'ABOUT US', 'rooms' => 'OUR ROOMS', 'gallery' => 'GALLERY', 'contact' => 'CONTACT US'] as $key => $label): ?>
-                    <a href="<?= site_url('/') ?>#<?= $key ?>"><?= $label ?></a>
+                    <a href="<?= site_url('/') ?>#<?= $key ?>"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="<?= $navIcons[$key] ?>"/></svg><?= $label ?></a>
                 <?php endforeach ?>
                 <?php if (config('SiteContent')->showLoginButton): ?>
                     <a class="login-button" href="<?= site_url('admin/login') ?>" data-spa-ignore>LOGIN</a>
@@ -51,7 +60,7 @@
                 <h2>Quick Links</h2>
                 <ul>
                     <?php foreach (['home' => 'Home', 'about' => 'About Us', 'rooms' => 'Our Rooms', 'gallery' => 'Gallery', 'contact' => 'Contact Us'] as $key => $label): ?>
-                        <li><a href="<?= site_url('/') ?>#<?= $key ?>"><?= $label ?></a></li>
+                        <li><a href="<?= site_url('/') ?>#<?= $key ?>"><svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="<?= $navIcons[$key] ?>"/></svg><?= $label ?></a></li>
                     <?php endforeach ?>
                 </ul>
             </nav>
@@ -59,12 +68,15 @@
             <div>
                 <h2>Get in Touch</h2>
                 <?php if ($callNumber !== ''): ?>
-                    <p>Phone: <a href="tel:<?= esc($callNumber, 'attr') ?>"><?= esc($content['contact_phone']) ?></a></p>
+                    <p><svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Phone: <a href="tel:<?= esc($callNumber, 'attr') ?>"><?= esc($content['contact_phone']) ?></a></p>
                 <?php endif ?>
-                <address>
+                <address class="footer-address">
+                    <svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z"/></svg>
+                    <span>
                     <?php foreach (text_lines($content['contact_address'] ?? '') as $line): ?>
                         <?= esc($line) ?><br>
                     <?php endforeach ?>
+                </span>
                 </address>
             </div>
         </div>
