@@ -7,6 +7,8 @@
     <title><?= esc($title) ?> | Blossom Admin</title>
     <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
     <script src="<?= base_url('assets/js/navigation.js') ?>" defer></script>
+    <script src="<?= base_url('assets/js/confirm-popup.js') ?>" defer></script>
+    <script src="<?= base_url('assets/js/auth.js') ?>" defer></script>
 </head>
 <body class="admin">
     <div class="admin-wrapper">

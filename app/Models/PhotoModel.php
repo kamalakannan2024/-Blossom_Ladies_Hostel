@@ -7,7 +7,7 @@ use CodeIgniter\Model;
 class PhotoModel extends Model
 {
     public const PLACEMENTS = [
-        'home_thumb' => 'Home – small pictures (first 4 shown)',
+        'home_thumb' => 'Home Page',
         'gallery'    => 'Gallery page',
     ];
 

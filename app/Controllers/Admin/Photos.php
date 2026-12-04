@@ -17,7 +17,9 @@ class Photos extends AdminController
             $photos[$placement] = $model->inPlacement($placement);
         }
 
-        return $this->render('photos', 'Photos', ['photos' => $photos]);
+        $photoCounts = array_map('count', $photos);
+
+        return $this->render('photos', 'Photos', ['photos' => $photos, 'photoCounts' => $photoCounts]);
     }
 
     public function create()
@@ -29,11 +31,21 @@ class Photos extends AdminController
             ],
             'title'     => 'permit_empty|max_length[100]',
             'placement' => 'required|in_list[' . implode(',', array_keys(PhotoModel::PLACEMENTS)) . ']',
-            'sort_order' => ['label' => 'Display order', 'rules' => 'required|is_natural|less_than_equal_to[999]'],
+            'sort_order' => ['label' => 'Display order', 'rules' => 'required|is_natural_no_zero|less_than_equal_to[999]'],
         ];
 
         if (! $this->validate($rules)) {
             return redirect()->to('admin/photos')->with('error', implode(' ', $this->validator->getErrors()));
+        }
+
+        $placement = (string) $this->request->getPost('placement');
+        $photoCount = (new PhotoModel())->where('placement', $placement)->countAllResults();
+        if ((int) $this->request->getPost('sort_order') > $photoCount + 1) {
+            return redirect()->to('admin/photos')->with('error', 'Display order cannot be greater than ' . ($photoCount + 1) . ' for the selected page.');
+        }
+
+        if ($error = $this->orderTaken()) {
+            return redirect()->to('admin/photos')->with('error', $error);
         }
 
         $file = $this->request->getFile('image');
@@ -53,21 +65,42 @@ class Photos extends AdminController
     public function update(int $id)
     {
         $rules = [
-            'title'     => 'permit_empty|max_length[100]',
             'placement' => 'required|in_list[' . implode(',', array_keys(PhotoModel::PLACEMENTS)) . ']',
-            'sort_order' => ['label' => 'Display order', 'rules' => 'required|is_natural|less_than_equal_to[999]'],
         ];
 
         if (! $this->validate($rules)) {
             return redirect()->to('admin/photos')->with('error', implode(' ', $this->validator->getErrors()));
         }
 
-        (new PhotoModel())->update($id, [
-            'placement'  => $this->request->getPost('placement'),
-            'sort_order' => (int) $this->request->getPost('sort_order'),
-        ]);
+        $model = new PhotoModel();
+        $photo = $model->find($id);
+        $placement = (string) $this->request->getPost('placement');
+
+        // A photo moved to the other page keeps its number if free there, else takes the lowest free one.
+        if ($photo !== null && $photo['placement'] !== $placement) {
+            $used  = array_map('intval', array_column($model->inPlacement($placement), 'sort_order'));
+            $order = (int) $photo['sort_order'];
+
+            if ($order < 1 || in_array($order, $used, true)) {
+                for ($order = 1; in_array($order, $used, true); $order++);
+            }
+
+            $model->update($id, ['placement' => $placement, 'sort_order' => $order]);
+        }
 
         return redirect()->to('admin/photos')->with('success', 'Photo updated.');
+    }
+
+    /** Each photo needs its own display order within the page it is shown on. */
+    private function orderTaken(): ?string
+    {
+        $order = (int) $this->request->getPost('sort_order');
+        $taken = (new PhotoModel())
+            ->where('placement', $this->request->getPost('placement'))
+            ->where('sort_order', $order)
+            ->countAllResults();
+
+        return $taken > 0 ? "Display order {$order} is already used there. Choose another number." : null;
     }
 
     public function delete(int $id)

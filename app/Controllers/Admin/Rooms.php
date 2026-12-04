@@ -25,7 +25,7 @@ class Rooms extends AdminController
     {
         (new RoomModel())->delete($id);
 
-        return redirect()->to('admin/rooms')->with('success', 'Room type removed.');
+        return redirect()->to('admin/rooms')->with('success', 'Room type deleted.');
     }
 
     private function save(?int $id, string $message)
@@ -34,7 +34,6 @@ class Rooms extends AdminController
         $data  = [
             'sharing'      => $this->request->getPost('sharing'),
             'is_available' => $this->request->getPost('is_available'),
-            'sort_order'   => $this->request->getPost('sort_order'),
         ];
 
         // Each sharing type may be listed only once.
@@ -48,17 +47,20 @@ class Rooms extends AdminController
             return redirect()->to('admin/rooms')->with('error', (int) $data['sharing'] . ' sharing rooms are already listed.');
         }
 
-        // Display order numbers must not repeat. Blank or invalid values are left to the model.
-        if (ctype_digit((string) $data['sort_order'])) {
-            $taken = (new RoomModel())->where('sort_order', (int) $data['sort_order']);
+        // Display order is chosen when a room type is added, and kept when it is edited.
+        if ($id === null) {
+            $order = (string) $this->request->getPost('sort_order');
+            $max   = (new RoomModel())->countAllResults() + 1;
 
-            if ($id !== null) {
-                $taken->where('id !=', $id);
+            if (! ctype_digit($order) || (int) $order < 1 || (int) $order > min($max, 999)) {
+                return redirect()->to('admin/rooms')->with('error', 'Display order must be a number from 1 to ' . min($max, 999) . '.');
             }
 
-            if ($taken->countAllResults() > 0) {
-                return redirect()->to('admin/rooms')->with('error', 'Display order ' . $data['sort_order'] . ' is already used by another room type.');
+            if ((new RoomModel())->where('sort_order', (int) $order)->countAllResults() > 0) {
+                return redirect()->to('admin/rooms')->with('error', 'Display order ' . (int) $order . ' is already used. Choose another number.');
             }
+
+            $data['sort_order'] = (int) $order;
         }
 
         $saved = $id === null ? $rooms->insert($data) : $rooms->update($id, $data);

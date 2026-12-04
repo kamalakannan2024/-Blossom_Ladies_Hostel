@@ -19,9 +19,9 @@
         </div>
 
         <div class="thumbs">
-            <?php foreach ($thumbs as $thumb): ?>
-                <a class="card photo-viewer-trigger" href="<?= base_url($thumb['image']) ?>" data-photo-title="<?= esc($thumb['title'] ?: 'Hostel photo', 'attr') ?>">
-                    <img src="<?= base_url($thumb['image']) ?>" alt="<?= esc($thumb['title'] ?: 'Hostel photo', 'attr') ?>">
+            <?php foreach (array_values($thumbs) as $i => $thumb): ?>
+                <a class="card photo-viewer-trigger" href="<?= base_url($thumb['image']) ?>" data-photo-title="<?= esc($thumb['title'] ?: 'Hostel photo', 'attr') ?>"<?= $i >= 4 ? ' hidden' : '' ?>>
+                    <img<?= $i >= 4 ? ' loading="lazy"' : '' ?> src="<?= base_url($thumb['image']) ?>" alt="<?= esc($thumb['title'] ?: 'Hostel photo', 'attr') ?>">
                 </a>
             <?php endforeach ?>
         </div>

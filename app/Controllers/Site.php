@@ -24,7 +24,7 @@ class Site extends BaseController
             'title'   => 'Home',
             'content' => (new SettingModel())->content(),
             'main'    => $main[0] ?? null,
-            'thumbs'  => array_slice($thumbs, 0, 4),
+            'thumbs'  => $thumbs,
             'rooms'   => (new RoomModel())->ordered(),
             'photos'  => $photos->inPlacement('gallery'),
         ]);

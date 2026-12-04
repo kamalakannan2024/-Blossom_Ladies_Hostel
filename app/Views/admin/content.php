@@ -2,13 +2,13 @@
 <?= $this->section('content') ?>
 
 <div class="panel">
-    <?= form_open('admin/content/' . $group) ?>
+    <?= form_open('admin/content/' . $group, ['data-confirm' => 'Are you sure you want to save these changes?', 'data-confirm-button' => 'Save']) ?>
         <?php $sections = config('SiteContent')->groups[$group]['sections'] ?? []; ?>
         <?php foreach ($fields as $key => [$label, $type]): ?>
             <?php if (isset($sections[$key])): ?>
                 <h2><?= esc($sections[$key]) ?></h2>
             <?php endif ?>
-            <div class="field">
+            <div class="field field-<?= $key ?>">
                 <label for="<?= $key ?>"><?= esc($label) ?></label>
                 <?php $value = old($key, $content[$key], false); ?>
                 <?php if ($type === 'textarea' || $type === 'list'): ?>
@@ -18,7 +18,7 @@
                 <?php endif ?>
             </div>
         <?php endforeach ?>
-        <button type="submit" class="btn">Save changes</button>
+        <button type="submit" class="btn"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v5h7M7 21v-7h10v7"/></svg>Save changes</button>
     <?= form_close() ?>
 </div>
 
