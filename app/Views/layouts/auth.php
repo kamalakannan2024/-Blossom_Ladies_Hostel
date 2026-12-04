@@ -7,6 +7,7 @@
     <title><?= esc($title) ?> | Blossom Ladies Hostel</title>
     <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
     <script src="<?= base_url('assets/js/auth.js') ?>" defer></script>
+    <script src="<?= base_url('assets/js/password-rules.js') ?>" defer></script>
 </head>
 <body class="auth-page">
     <div class="auth-split">

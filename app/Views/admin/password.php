@@ -9,11 +9,11 @@
         </div>
         <div class="field">
             <label for="new_password">New password (at least 8 characters)</label>
-            <input type="password" id="new_password" name="new_password" placeholder="Enter a new password" minlength="8" maxlength="72" autocomplete="new-password" required>
+            <input type="password" id="new_password" name="new_password" data-password-rules placeholder="Enter a new password" minlength="8" maxlength="72" autocomplete="new-password" required>
         </div>
         <div class="field">
             <label for="confirm_password">Confirm new password</label>
-            <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter the new password" minlength="8" maxlength="72" autocomplete="new-password" required>
+            <input type="password" id="confirm_password" name="confirm_password" data-password-match placeholder="Re-enter the new password" minlength="8" maxlength="72" autocomplete="new-password" required>
         </div>
         <button type="submit" class="btn"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg>Change password</button>
     <?= form_close() ?>

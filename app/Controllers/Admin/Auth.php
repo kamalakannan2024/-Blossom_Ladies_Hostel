@@ -48,12 +48,30 @@ class Auth extends AdminController
             'expires_at' => date('Y-m-d H:i:s', time() + 3600),
         ]);
 
+        $link = site_url('admin/reset/' . $token);
+
+        // Mail apps ignore stylesheets, so the button is styled inline.
+        $html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#333">'
+            . '<p>Hello ' . esc($admin['username']) . ',</p>'
+            . '<p>Click the button below to set a new password. It is valid for 1 hour.</p>'
+            . '<p style="margin:24px 0"><a href="' . esc($link, 'attr') . '" style="display:inline-block;padding:12px 28px;border-radius:8px;background:#FF007F;color:#ffffff;font-weight:bold;text-decoration:none">Reset Password</a></p>'
+            . '<p>If the button does not work, copy this link into your browser:<br><a href="' . esc($link, 'attr') . '">' . esc($link) . '</a></p>'
+            . '<p>If you did not ask for this, you can ignore this email.</p>'
+            . '</div>';
+
         $mail = service('email');
+        $mail->setMailType('html');
         $mail->setTo($admin['email']);
         $mail->setSubject('Reset your Blossom admin password');
-        $mail->setMessage("Hello {$admin['username']},\n\nUse this link to set a new password (valid for 1 hour):\n"
-            . site_url('admin/reset/' . $token)
-            . "\n\nIf you did not ask for this, you can ignore this email.");
+        $mail->setMessage($html);
+        $mail->setAltMessage("Hello {$admin['username']},
+
+Use this link to set a new password (valid for 1 hour):
+"
+            . $link
+            . "
+
+If you did not ask for this, you can ignore this email.");
 
         if (! $mail->send(false)) {
             log_message('error', 'Password reset email could not be sent: ' . $mail->printDebugger(['headers']));
@@ -82,7 +100,8 @@ class Auth extends AdminController
         }
 
         $rules = [
-            'password'         => ['label' => 'Password', 'rules' => 'required|min_length[8]|max_length[72]'],
+            'password'         => ['label' => 'Password', 'rules' => ['required', 'min_length[8]', 'max_length[72]', 'regex_match[/(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9])/]'],
+                'errors' => ['regex_match' => 'The password needs an uppercase letter, a lowercase letter, a number and a special character.']],
             'confirm_password' => ['label' => 'Confirm password', 'rules' => 'required|matches[password]'],
         ];
 

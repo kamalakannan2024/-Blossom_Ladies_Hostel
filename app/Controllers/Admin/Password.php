@@ -30,7 +30,8 @@ class Password extends AdminController
     {
         $rules = [
             'current_password' => ['label' => 'Current password', 'rules' => 'required'],
-            'new_password'     => ['label' => 'New password', 'rules' => 'required|min_length[8]|max_length[72]'],
+            'new_password'     => ['label' => 'New password', 'rules' => ['required', 'min_length[8]', 'max_length[72]', 'regex_match[/(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9])/]'],
+                'errors' => ['regex_match' => 'The password needs an uppercase letter, a lowercase letter, a number and a special character.']],
             'confirm_password' => ['label' => 'Confirm password', 'rules' => 'required|matches[new_password]'],
         ];
 
