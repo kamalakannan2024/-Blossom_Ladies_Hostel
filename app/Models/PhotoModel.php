@@ -2,9 +2,7 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
-
-class PhotoModel extends Model
+class PhotoModel extends AuditedModel
 {
     public const PLACEMENTS = [
         'home_thumb' => 'Home Page',
@@ -12,7 +10,7 @@ class PhotoModel extends Model
     ];
 
     protected $table         = 'photos';
-    protected $allowedFields = ['image', 'title', 'placement', 'sort_order'];
+    protected $allowedFields = ['image', 'title', 'placement', 'sort_order', 'created_by', 'updated_by'];
 
     public function inPlacement(string $placement): array
     {

@@ -1,0 +1,4 @@
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/vvobntbnq4gl/blossomladieshostel.in
+    - /bin/cp -R * $DEPLOYPATH

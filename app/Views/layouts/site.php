@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>">
     <script src="<?= base_url('assets/js/onepage.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/gallery-carousel.js') ?>" defer></script>
+<link rel="icon" type="image/jpeg" href="<?= base_url('assets/img/logo-flowers.jpg') ?>">
+<link rel="apple-touch-icon" href="<?= base_url('assets/img/logo-flowers.jpg') ?>">
 </head>
 <body>
     <header class="site-header">

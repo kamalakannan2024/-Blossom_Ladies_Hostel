@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
     <script src="<?= base_url('assets/js/auth.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/password-rules.js') ?>" defer></script>
+<link rel="icon" type="image/jpeg" href="<?= base_url('assets/img/logo-flowers.jpg') ?>">
+<link rel="apple-touch-icon" href="<?= base_url('assets/img/logo-flowers.jpg') ?>">
 </head>
 <body class="auth-page">
     <div class="auth-split">

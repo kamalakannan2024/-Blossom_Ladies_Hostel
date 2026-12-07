@@ -2,10 +2,8 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
-
-class AdminModel extends Model
+class AdminModel extends AuditedModel
 {
     protected $table         = 'admins';
-    protected $allowedFields = ['username', 'email', 'password_hash'];
+    protected $allowedFields = ['username', 'email', 'password_hash', 'created_by', 'updated_by'];
 }

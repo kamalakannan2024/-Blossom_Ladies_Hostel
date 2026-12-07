@@ -2,12 +2,10 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
-
-class RoomModel extends Model
+class RoomModel extends AuditedModel
 {
     protected $table         = 'rooms';
-    protected $allowedFields = ['sharing', 'is_available', 'sort_order'];
+    protected $allowedFields = ['sharing', 'is_available', 'sort_order', 'created_by', 'updated_by'];
 
     protected $validationRules = [
         'sharing'      => 'required|is_natural_no_zero|less_than_equal_to[50]',

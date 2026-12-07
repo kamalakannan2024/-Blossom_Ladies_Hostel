@@ -2,13 +2,10 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
-
-class SettingModel extends Model
+class SettingModel extends AuditedModel
 {
     protected $table         = 'settings';
-    protected $primaryKey    = 'name';
-    protected $allowedFields = ['name', 'value'];
+    protected $allowedFields = ['name', 'value', 'created_by', 'updated_by'];
 
     /**
      * All editable website text: the defaults overlaid with saved values.
@@ -37,8 +34,15 @@ class SettingModel extends Model
      */
     public function store(array $values): void
     {
+        $adminId = session()->get('admin_id');
+
         foreach ($values as $name => $value) {
-            $this->db->table($this->table)->replace(['name' => $name, 'value' => $value]);
+            // updated_by is assigned first so it can compare against the old value.
+            $this->db->query(
+                "INSERT INTO {$this->db->protectIdentifiers($this->table, true)} (name, value, created_by, updated_by) VALUES (?, ?, ?, ?)
+                 ON DUPLICATE KEY UPDATE updated_by = IF(value <> VALUES(value), VALUES(updated_by), updated_by), value = VALUES(value)",
+                [$name, $value, $adminId, $adminId]
+            );
         }
     }
 }
