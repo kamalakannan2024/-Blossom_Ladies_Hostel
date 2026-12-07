@@ -49,8 +49,40 @@ class Photos extends AdminController
         }
 
         $file = $this->request->getFile('image');
-        $name = $file->getRandomName();
-        $file->move(FCPATH . self::UPLOAD_DIR, $name);
+        if (! function_exists('imagewebp')) {
+            return redirect()->to('admin/photos')->with('error', 'Image conversion is unavailable on this server. Please contact the administrator.');
+        }
+
+        switch ($file->getMimeType()) {
+            case 'image/jpeg':
+                $image = @imagecreatefromjpeg($file->getTempName());
+                break;
+            case 'image/png':
+                $image = @imagecreatefrompng($file->getTempName());
+                break;
+            case 'image/webp':
+                $image = @imagecreatefromwebp($file->getTempName());
+                break;
+            default:
+                $image = false;
+        }
+
+        if ($image === false) {
+            return redirect()->to('admin/photos')->with('error', 'The uploaded image could not be converted.');
+        }
+
+        // Keep transparent PNG/WebP uploads transparent after conversion.
+        imagealphablending($image, false);
+        imagesavealpha($image, true);
+
+        $name = pathinfo($file->getRandomName(), PATHINFO_FILENAME) . '.webp';
+        $destination = FCPATH . self::UPLOAD_DIR . '/' . $name;
+        $converted = imagewebp($image, $destination, 82);
+        imagedestroy($image);
+
+        if (! $converted) {
+            return redirect()->to('admin/photos')->with('error', 'The uploaded image could not be saved as WebP.');
+        }
 
         (new PhotoModel())->insert([
             'image'      => self::UPLOAD_DIR . '/' . $name,
@@ -115,6 +147,10 @@ class Photos extends AdminController
             $file = FCPATH . $photo['image'];
             if (strpos($photo['image'], self::UPLOAD_DIR . '/') === 0 && is_file($file)) {
                 unlink($file);
+                $webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $file);
+                if ($webp !== $file && is_file($webp)) {
+                    unlink($webp);
+                }
             }
         }
 

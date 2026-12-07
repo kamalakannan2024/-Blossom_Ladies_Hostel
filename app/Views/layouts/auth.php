@@ -8,13 +8,13 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
     <script src="<?= base_url('assets/js/auth.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/password-rules.js') ?>" defer></script>
-<link rel="icon" type="image/jpeg" href="<?= base_url('assets/img/logo-flowers.jpg') ?>">
-<link rel="apple-touch-icon" href="<?= base_url('assets/img/logo-flowers.jpg') ?>">
+<link rel="icon" type="image/webp" href="<?= base_url('assets/img/logo-flowers.webp') ?>">
+<link rel="apple-touch-icon" href="<?= base_url('assets/img/logo-flowers.webp') ?>">
 </head>
 <body class="auth-page">
     <div class="auth-split">
         <section class="auth-brand">
-            <img class="auth-logo" src="<?= base_url('assets/img/blossom_logo.png') ?>" alt="Blossom Ladies Hostel">
+            <img class="auth-logo" src="<?= base_url('assets/img/blossom_logo.webp') ?>" alt="Blossom Ladies Hostel">
             <h2>A <span>smarter</span> way to manage<br>your hostel's online presence</h2>
         </section>
 

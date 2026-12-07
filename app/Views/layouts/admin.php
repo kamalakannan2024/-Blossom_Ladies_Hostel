@@ -11,15 +11,15 @@
     <script src="<?= base_url('assets/js/auth.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/admin-menu.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/password-rules.js') ?>" defer></script>
-<link rel="icon" type="image/jpeg" href="<?= base_url('assets/img/logo-flowers.jpg') ?>">
-<link rel="apple-touch-icon" href="<?= base_url('assets/img/logo-flowers.jpg') ?>">
+<link rel="icon" type="image/webp" href="<?= base_url('assets/img/logo-flowers.webp') ?>">
+<link rel="apple-touch-icon" href="<?= base_url('assets/img/logo-flowers.webp') ?>">
 </head>
 <body class="admin">
     <div class="admin-wrapper">
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show menu">
     <header class="topbar">
         <a class="brand" href="<?= site_url('admin') ?>">
-            <img src="<?= base_url('assets/img/logo-flowers.jpg') ?>" alt="">
+            <img src="<?= base_url('assets/img/logo-flowers.webp') ?>" alt="">
             <span><strong>BLOSSOM Ladies Hostel</strong><small>Admin Panel</small></span>
         </a>
         <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span class="icon-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="4.6" rx="2.3"/><rect x="3" y="9.7" width="18" height="4.6" rx="2.3"/><rect x="3" y="16.4" width="18" height="4.6" rx="2.3"/></svg></span><span class="icon-close">&#10005;</span></label>

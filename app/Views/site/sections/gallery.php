@@ -6,13 +6,13 @@
 
         <?php
         $gallerySlides = array_map(static fn ($photo) => [
-            'src' => base_url($photo['image']),
+            'src' => base_url(webp_image_path($photo['image'])),
             'title' => $photo['title'] ?: 'Hostel photo',
         ], $photos);
         ?>
         <div class="gallery-grid">
             <div class="card gallery-side" aria-hidden="true">
-                <img src="<?= base_url('assets/img/flowers.jpg') ?>" alt="" loading="lazy">
+                <img src="<?= base_url('assets/img/flowers.webp') ?>" alt="" loading="lazy">
             </div>
 
             <div class="gallery-feature" data-gallery-carousel data-slides="<?= esc(json_encode($gallerySlides, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP), 'attr') ?>">
@@ -30,7 +30,7 @@
             </div>
 
             <div class="card gallery-side" aria-hidden="true">
-                <img src="<?= base_url('assets/img/flowers.jpg') ?>" alt="" loading="lazy">
+                <img src="<?= base_url('assets/img/flowers.webp') ?>" alt="" loading="lazy">
             </div>
         </div>
     </div>

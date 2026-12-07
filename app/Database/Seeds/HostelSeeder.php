@@ -27,14 +27,14 @@ class HostelSeeder extends Seeder
 
         if ($this->db->table('photos')->countAllResults() === 0) {
             $photos = [
-                ['assets/img/hero.jpg', 'Bunk beds', 'home_main', 1],
-                ['assets/img/room.jpg', 'Room', 'home_thumb', 1],
-                ['assets/img/room.jpg', 'Room', 'home_thumb', 2],
-                ['assets/img/room.jpg', 'Room', 'home_thumb', 3],
-                ['assets/img/room.jpg', 'Room', 'home_thumb', 4],
-                ['assets/img/flowers.jpg', 'Blossom flowers', 'gallery', 1],
-                ['assets/img/bed.jpg', 'Comfortable bunk bed', 'gallery', 2],
-                ['assets/img/flowers.jpg', 'Blossom flowers', 'gallery', 3],
+                ['assets/img/hero.webp', 'Bunk beds', 'home_main', 1],
+                ['assets/img/room.webp', 'Room', 'home_thumb', 1],
+                ['assets/img/room.webp', 'Room', 'home_thumb', 2],
+                ['assets/img/room.webp', 'Room', 'home_thumb', 3],
+                ['assets/img/room.webp', 'Room', 'home_thumb', 4],
+                ['assets/img/flowers.webp', 'Blossom flowers', 'gallery', 1],
+                ['assets/img/bed.webp', 'Comfortable bunk bed', 'gallery', 2],
+                ['assets/img/flowers.webp', 'Blossom flowers', 'gallery', 3],
             ];
 
             foreach ($photos as [$image, $title, $placement, $order]) {

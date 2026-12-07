@@ -36,7 +36,7 @@ $selectedMaxOrder = ($photoCounts[$selectedPlacement] ?? 0) + 1;
         <div class="photo-grid">
             <?php foreach ($photos[$placement] as $photo): ?>
                 <div class="photo">
-                    <img src="<?= base_url($photo['image']) ?>" alt="<?= esc($photo['title'], 'attr') ?>">
+                    <img src="<?= base_url(webp_image_path($photo['image'])) ?>" alt="<?= esc($photo['title'], 'attr') ?>">
                     <?= form_open('admin/photos/' . $photo['id'], ['id' => 'photo-' . $photo['id'], 'data-confirm' => 'Are you sure you want to update this photo?', 'data-confirm-button' => 'Update']) ?>
                         <div class="field">
                             <?= form_dropdown('placement', $placements, $photo['placement'], ['aria-label' => 'Show on']) ?>
