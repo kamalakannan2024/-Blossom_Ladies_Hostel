@@ -19,15 +19,38 @@ class Site extends BaseController
         $photos = new PhotoModel();
         $main   = $photos->inPlacement('home_main');
         $thumbs = $photos->inPlacement('home_thumb');
+        $content = (new SettingModel())->content();
 
         return view('site/onepage', [
-            'title'   => 'Home',
-            'content' => (new SettingModel())->content(),
+            'title'       => 'Women\'s Hostel in Tiruppur | Blossom Ladies Hostel',
+            'description' => 'Blossom Ladies Hostel in Tiruppur offers safe accommodation for women, comfortable rooms, homely food and convenient facilities.',
+            'canonical'   => site_url('/'),
+            'content'     => $content,
             'main'    => $main[0] ?? null,
             'thumbs'  => $thumbs,
             'rooms'   => (new RoomModel())->ordered(),
             'photos'  => $photos->inPlacement('gallery'),
         ]);
+    }
+
+    /** A discoverable XML sitemap for the public website. */
+    public function sitemap()
+    {
+        $url = htmlspecialchars(site_url('/'), ENT_XML1 | ENT_COMPAT, 'UTF-8');
+        $lastModified = date('c');
+        $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+            . "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+            . "  <url><loc>{$url}</loc><lastmod>{$lastModified}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n"
+            . "</urlset>\n";
+
+        return $this->response->setContentType('application/xml')->setBody($xml);
+    }
+
+    public function robots()
+    {
+        $body = "User-agent: *\nDisallow:\n\nSitemap: " . site_url('sitemap.xml') . "\n";
+
+        return $this->response->setContentType('text/plain')->setBody($body);
     }
 
     // The old page addresses still work: they open the one page at that section.

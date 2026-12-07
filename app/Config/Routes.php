@@ -8,6 +8,8 @@ use CodeIgniter\Router\RouteCollection;
 
 // Customer website
 $routes->get('/', 'Site::home');
+$routes->get('sitemap.xml', 'Site::sitemap');
+$routes->get('robots.txt', 'Site::robots');
 $routes->get('about', 'Site::about');
 $routes->get('rooms', 'Site::rooms');
 $routes->get('gallery', 'Site::gallery');

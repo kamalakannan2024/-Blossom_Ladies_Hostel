@@ -20,6 +20,8 @@ Options -Indexes
 	# RewriteBase /
 
 	# Redirect Trailing Slashes...
+	RewriteRule ^robots\.txt$ index.php/robots [L,NC,QSA]
+
 	RewriteCond %{REQUEST_FILENAME} !-d
 	RewriteCond %{REQUEST_URI} (.+)/$
 	RewriteRule ^ %1 [L,R=301]

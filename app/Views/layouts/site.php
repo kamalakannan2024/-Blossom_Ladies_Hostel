@@ -3,8 +3,40 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= esc($title) ?> | Blossom Ladies Hostel</title>
-    <meta name="description" content="Blossom Ladies Hostel, Tiruppur: safe, comfortable accommodation for women with homely food.">
+    <title><?= esc($title ?? 'Blossom Ladies Hostel') ?></title>
+    <meta name="description" content="<?= esc($description ?? 'Blossom Ladies Hostel in Tiruppur offers safe accommodation for women, comfortable rooms and homely food.', 'attr') ?>">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="<?= esc($canonical ?? site_url('/'), 'attr') ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Blossom Ladies Hostel">
+    <meta property="og:title" content="<?= esc($title ?? 'Blossom Ladies Hostel', 'attr') ?>">
+    <meta property="og:description" content="<?= esc($description ?? 'Blossom Ladies Hostel in Tiruppur offers safe accommodation for women, comfortable rooms and homely food.', 'attr') ?>">
+    <meta property="og:url" content="<?= esc($canonical ?? site_url('/'), 'attr') ?>">
+    <meta property="og:image" content="<?= esc(base_url('assets/img/LOGO-BLOSSOM.webp'), 'attr') ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= esc($title ?? 'Blossom Ladies Hostel', 'attr') ?>">
+    <meta name="twitter:description" content="<?= esc($description ?? 'Blossom Ladies Hostel in Tiruppur offers safe accommodation for women, comfortable rooms and homely food.', 'attr') ?>">
+    <meta name="twitter:image" content="<?= esc(base_url('assets/img/LOGO-BLOSSOM.webp'), 'attr') ?>">
+    <?php
+    $structuredData = [
+        '@context' => 'https://schema.org',
+        '@type' => 'LodgingBusiness',
+        'name' => 'Blossom Ladies Hostel',
+        'description' => $description ?? 'Safe and comfortable women\'s hostel accommodation in Tiruppur.',
+        'url' => $canonical ?? site_url('/'),
+        'image' => base_url('assets/img/LOGO-BLOSSOM.webp'),
+        'telephone' => $content['contact_phone'] ?? '',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => implode(', ', text_lines($content['contact_address'] ?? '')),
+            'addressLocality' => 'Tiruppur',
+            'addressRegion' => 'Tamil Nadu',
+            'postalCode' => '641603',
+            'addressCountry' => 'IN',
+        ],
+    ];
+    ?>
+    <script type="application/ld+json"><?= json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
     <link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>">
     <script src="<?= base_url('assets/js/onepage.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/gallery-carousel.js') ?>" defer></script>
