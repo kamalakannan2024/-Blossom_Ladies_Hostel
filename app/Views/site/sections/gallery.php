@@ -9,10 +9,13 @@
             'src' => base_url(webp_image_path($photo['image'])),
             'title' => $photo['title'] ?: 'Hostel photo',
         ], $photos);
+        $sidePhotos = $gallerySidePhotos ?? [];
+        $leftSideImage = $sidePhotos[0]['image'] ?? null;
+        $rightSideImage = $sidePhotos[1]['image'] ?? null;
         ?>
         <div class="gallery-grid">
             <div class="card gallery-side" aria-hidden="true">
-                <img src="<?= base_url('assets/img/flowers.webp') ?>" alt="" loading="lazy">
+                <?php if ($leftSideImage !== null): ?><img src="<?= base_url(webp_image_path($leftSideImage)) ?>" alt="" loading="lazy"><?php endif ?>
             </div>
 
             <div class="gallery-feature" data-gallery-carousel data-slides="<?= esc(json_encode($gallerySlides, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP), 'attr') ?>">
@@ -30,7 +33,7 @@
             </div>
 
             <div class="card gallery-side" aria-hidden="true">
-                <img src="<?= base_url('assets/img/flowers.webp') ?>" alt="" loading="lazy">
+                <?php if ($rightSideImage !== null): ?><img src="<?= base_url(webp_image_path($rightSideImage)) ?>" alt="" loading="lazy"><?php endif ?>
             </div>
         </div>
     </div>

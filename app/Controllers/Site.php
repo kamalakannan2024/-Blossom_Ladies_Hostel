@@ -30,6 +30,7 @@ class Site extends BaseController
             'thumbs'  => $thumbs,
             'rooms'   => (new RoomModel())->ordered(),
             'photos'  => $photos->inPlacement('gallery'),
+            'gallerySidePhotos' => $photos->inPlacement('gallery_static'),
         ]);
     }
 

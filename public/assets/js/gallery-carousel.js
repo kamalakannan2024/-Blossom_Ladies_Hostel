@@ -13,7 +13,7 @@
         photoIndex = Math.max(0, Math.min(photos.length - 1, index));
         const photo = photos[photoIndex];
         lightboxImage.src = photo.href;
-        lightboxImage.alt = photo.dataset.photoTitle || photo.querySelector('img')?.alt || 'Hostel photo';
+        lightboxImage.alt = photo.title || photo.dataset?.photoTitle || photo.querySelector?.('img')?.alt || 'Hostel photo';
         if (lightboxPrevious) lightboxPrevious.hidden = photoIndex === 0;
         if (lightboxNext) lightboxNext.hidden = photoIndex === photos.length - 1;
     }
@@ -35,11 +35,24 @@
         const trigger = event.target.closest('.photo-viewer-trigger');
         if (!trigger || !lightbox || !lightboxImage) return;
         event.preventDefault();
-        // Home thumbnails open as a set; any other photo opens on its own.
+        // Home thumbnails and the centre gallery carousel open as navigable sets.
         const thumbs = trigger.closest('.thumbs');
-        photos = thumbs ? [...thumbs.querySelectorAll('.photo-viewer-trigger')] : [trigger];
-        lightbox.classList.toggle('gallery-lightbox-home', Boolean(thumbs));
-        showPhoto(photos.indexOf(trigger));
+        const gallery = trigger.closest('[data-gallery-carousel]');
+        if (thumbs) {
+            photos = [...thumbs.querySelectorAll('.photo-viewer-trigger')];
+        } else if (gallery) {
+            try {
+                photos = JSON.parse(gallery.dataset.slides || '[]').map(slide => ({ href: slide.src, title: slide.title }));
+            } catch {
+                photos = [];
+            }
+        } else {
+            photos = [trigger];
+        }
+        // Keep the fullscreen frame the same size for home and gallery photos.
+        lightbox.classList.add('gallery-lightbox-home');
+        const currentIndex = photos.findIndex(photo => (photo.href || photo.getAttribute('href')) === trigger.href);
+        showPhoto(Math.max(0, currentIndex));
         lightbox.showModal();
     });
     closeButton?.addEventListener('click', () => lightbox.close());

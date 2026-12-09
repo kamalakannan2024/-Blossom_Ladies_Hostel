@@ -13,6 +13,11 @@
                 <?php $value = old($key, $content[$key], false); ?>
                 <?php if ($type === 'textarea' || $type === 'list'): ?>
                     <textarea id="<?= $key ?>" name="<?= $key ?>" maxlength="5000" required rows="<?= $type === 'list' ? max(4, count(text_lines($value)) + 1) : 6 ?>"><?= esc($value) ?></textarea>
+                <?php elseif ($type === 'image'): ?>
+                    <input type="file" id="<?= $key ?>" name="<?= $key ?>" accept=".jpg,.jpeg,.png,.webp">
+                    <?php if ($value !== ''): ?>
+                        <p class="muted">Current: <img src="<?= base_url(webp_image_path($value)) ?>" style="max-width: 200px; height: auto; margin-top: 8px; border-radius: 5px;"></p>
+                    <?php endif ?>
                 <?php else: ?>
                     <input type="<?= $type === 'url' ? 'url' : 'text' ?>" id="<?= $key ?>" name="<?= $key ?>" value="<?= esc($value, 'attr') ?>" maxlength="5000"<?= $key === 'map_url' ? '' : ' required' ?><?= $key === 'contact_phone' ? ' pattern="\+?[0-9 \(\)\-]{7,20}" title="Enter a valid phone number"' : '' ?>>
                 <?php endif ?>

@@ -7,6 +7,8 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 
 class Content extends AdminController
 {
+    private const UPLOAD_DIR = 'uploads/gallery';
+
     public function edit(string $group): string
     {
         $definition = $this->group($group);
@@ -24,6 +26,19 @@ class Content extends AdminController
         $errors = [];
 
         foreach ($this->group($group)['fields'] as $key => [$label, $type]) {
+            if ($type === 'image') {
+                $file = $this->request->getFile($key);
+                if ($file !== null && $file->isValid() && $file->getError() === UPLOAD_ERR_OK) {
+                    $path = $this->uploadImage($file);
+                    if ($path === null) {
+                        $errors[] = $label . ' could not be uploaded.';
+                    } else {
+                        $values[$key] = $path;
+                    }
+                }
+                continue;
+            }
+
             $value = trim((string) $this->request->getPost($key));
 
             // Every field must be filled in, except the optional map link.
@@ -65,5 +80,40 @@ class Content extends AdminController
         }
 
         return $groups[$group];
+    }
+
+    private function uploadImage($file): ?string
+    {
+        if (! function_exists('imagewebp')) {
+            return null;
+        }
+
+        switch ($file->getMimeType()) {
+            case 'image/jpeg':
+                $image = @imagecreatefromjpeg($file->getTempName());
+                break;
+            case 'image/png':
+                $image = @imagecreatefrompng($file->getTempName());
+                break;
+            case 'image/webp':
+                $image = @imagecreatefromwebp($file->getTempName());
+                break;
+            default:
+                $image = false;
+        }
+
+        if ($image === false) {
+            return null;
+        }
+
+        imagealphablending($image, false);
+        imagesavealpha($image, true);
+
+        $name = pathinfo($file->getRandomName(), PATHINFO_FILENAME) . '.webp';
+        $destination = FCPATH . self::UPLOAD_DIR . '/' . $name;
+        $converted = imagewebp($image, $destination, 82);
+        imagedestroy($image);
+
+        return $converted ? self::UPLOAD_DIR . '/' . $name : null;
     }
 }

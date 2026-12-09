@@ -63,6 +63,7 @@ class SiteContent extends BaseConfig
                 'rooms_text'      => ['Rooms introduction', 'textarea', 'We offer spacious and comfortable rooms to suit different accommodation needs.'],
                 'gallery_heading' => ['Gallery heading', 'text', 'A Glimpse of Blossom'],
                 'gallery_text'    => ['Gallery introduction', 'textarea', 'Explore our rooms, facilities, dining spaces and the comfortable surroundings that make Blossom Ladies Hostel your home away from home.'],
+                'gallery_side_image' => ['Gallery Static image', 'image', 'assets/img/flowers.webp'],
             ],
         ],
         'contact' => [

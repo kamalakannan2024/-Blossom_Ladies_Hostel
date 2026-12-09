@@ -43,6 +43,7 @@ $routes->group('admin', ['filter' => 'adminauth', 'namespace' => 'App\Controller
     $routes->post('photos/(:num)', 'Photos::update/$1');
     $routes->post('photos/(:num)/delete', 'Photos::delete/$1');
 
+
     $routes->get('password', 'Password::edit');
     $routes->post('password', 'Password::update');
     $routes->post('password/email', 'Password::email');

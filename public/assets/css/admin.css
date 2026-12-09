@@ -78,9 +78,9 @@ input::placeholder { color: #9a9aa5; }
 /* Sign-in pages: brand on the left, form card on the right */
 .auth-page { min-height: 100vh; background: linear-gradient(135deg, #fff 0%, #fff0f7 100%); }
 .auth-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); min-height: 100vh; }
-.auth-brand { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 40px 20px 40px 48px; }
+.auth-brand { display: flex; align-items: center; justify-content: center; gap: 30px; padding: 40px 20px 40px 48px; }
 .auth-brand .auth-logo { width: clamp(120px, 12vw, 170px); height: auto; margin: 0 0 8px; flex: none; mix-blend-mode: multiply; }
-.auth-brand h2 { max-width: none; font-size: clamp(1.35rem, 2.2vw, 2rem); line-height: 1.25; color: #3b2a33; font-weight: 800; white-space: nowrap; }
+.auth-brand h2 { max-width: none; font-size: clamp(1.3rem, 2.05vw, 1.9rem); line-height: 1.25; color: #3b2a33; font-weight: 800; white-space: nowrap; }
 .auth-brand h2 span { color: var(--pink); }
 .auth-panel { display: flex; align-items: center; justify-content: center; padding: 32px; background: linear-gradient(160deg, #ffd3e8 0%, #ffe9f3 100%); clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
 .auth-card { width: 100%; max-width: 400px; margin-left: 8%; padding: 30px; background: rgba(255, 255, 255, .85); border: 1px solid #ffc2df; border-radius: 22px; box-shadow: 0 18px 50px rgba(255, 0, 127, .15); }
@@ -100,9 +100,9 @@ input::placeholder { color: #9a9aa5; }
 .auth-back { margin-top: 18px; text-align: center; font-size: 14px; }
 @media (max-width: 860px) {
     .auth-split { grid-template-columns: 1fr; min-height: 0; }
-    .auth-brand { flex-direction: column; text-align: center; padding: 28px 20px 8px; gap: 8px; }
+    .auth-brand { flex-direction: column; text-align: center; padding: 28px 20px 8px; gap: 26px; }
     .auth-brand .auth-logo { width: 130px; margin-bottom: 8px; }
-    .auth-brand h2 { max-width: 100%; font-size: 22px; white-space: normal; }
+    .auth-brand h2 { max-width: 100%; font-size: 20px; white-space: normal; }
     .auth-panel { clip-path: none; background: none; padding: 16px; }
     .auth-card { margin-left: 0; }
 }
@@ -294,7 +294,7 @@ html { scroll-behavior: smooth; }
 .admin .sidebar .group { padding: 12px 10px 4px; font-size: 10px; color: #746881; }
 .admin .main { max-width: 1120px; padding: 18px 24px 32px; }
 .admin .main > h1 { width: auto; padding: 0; margin: 0 0 14px; border-radius: 0; background: transparent; font: 700 24px/1.35 Arial, sans-serif; color: #655879; }
-.admin .main > h1::after { width: 34px; height: 3px; margin-top: 7px; }
+.admin .main > h1::after { width: 64px; height: 3px; margin-top: 7px; }
 .admin h2 { font-size: 17px; margin-bottom: 12px; }
 .admin .panel { padding: 16px; background: rgba(255,255,255,.9); backdrop-filter: blur(12px); border: 1px solid #f4dce9; border-radius: 13px; box-shadow: 0 5px 16px rgba(140, 68, 112, .1); }
 .admin .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
@@ -413,26 +413,34 @@ html { scroll-behavior: smooth; }
 .admin .brand small { display: block; font-size: 13px; }
 .admin .topbar .actions { gap: 8px; }
 .admin .topbar .actions > a, .admin .topbar .actions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 42px; padding: 0 14px; border-radius: 9px; font: 700 14px/1 Arial, Helvetica, sans-serif; }
-.admin .topbar .actions > a { background: rgba(255, 255, 255, .17); }
-.admin .topbar .actions > a:hover { background: rgba(255, 255, 255, .28); }
+.admin .topbar .actions > a { background: rgba(255, 255, 255, .30); }
+.admin .topbar .actions > a:hover { background: rgba(255, 255, 255, .39); }
 .admin .topbar .actions svg { width: 14px; height: 14px; }
 @media (max-width: 720px) { .admin .topbar { row-gap: 12px; } }
 
+/* Keep admin panel content left aligned and remove decorative heading stripes. */
+.admin .panel { text-align: left; }
+.admin .panel h1::after, .admin .panel h2::after { display: none; }
+.admin .photo-panel h2 { padding-left: 0; }
+.admin .photo-panel h2::before { display: none; }
+
 /* Blossom background; stays put while the page scrolls */
 .admin { background: #ffeaf4 url("../img/admin-blossoms.svg") center / cover fixed; }
-.admin::before, .admin::after, .admin-wrapper::before, .admin-wrapper::after { display: none; }
+.admin::before, .admin-wrapper::before, .admin-wrapper::after { display: none; }
 .admin .admin-wrapper { background: transparent; min-height: 100vh; }
 
 /* Real watercolour blossoms: "multiply" makes the picture's white paper disappear */
 .admin {
     background-color: #ffeaf4;
-    background-image: url("../img/flowers.webp"), url("../img/flowers.webp"), url("../img/flowers.webp"), url("../img/admin-blossoms.svg");
-    background-position: left -50px bottom -60px, right -50px top 30px, right -30px bottom -70px, center;
-    background-size: clamp(220px, 30vw, 460px) auto, clamp(180px, 22vw, 340px) auto, clamp(160px, 20vw, 300px) auto, cover;
+    background-image: url("../img/flowers.jpg"), url("../img/admin-blossoms.svg");
+    background-position: left -50px bottom -60px, center;
+    background-size: clamp(220px, 30vw, 460px) auto, cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    background-blend-mode: multiply, multiply, multiply, normal;
+    background-blend-mode: multiply, normal;
 }
+.admin::after { content: ""; display: block; position: fixed; z-index: 0; right: -50px; bottom: -60px; width: clamp(220px, 30vw, 460px); aspect-ratio: 740 / 680; background: url("../img/flowers.jpg") center / contain no-repeat; mix-blend-mode: multiply; transform: scaleX(-1); pointer-events: none; }
+.admin .admin-wrapper { position: relative; z-index: 1; }
 
 /* Messages styled like the cards, with a round status icon */
 .admin .alert { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 14px 18px; border: 1px solid #ffc2df; border-left: 4px solid var(--pink); border-radius: 14px; background: rgba(255, 255, 255, .94); color: var(--grey); font-weight: 700; box-shadow: 0 6px 20px rgba(255, 0, 127, .12); animation: alert-in .3s ease; }

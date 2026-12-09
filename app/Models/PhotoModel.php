@@ -7,6 +7,7 @@ class PhotoModel extends AuditedModel
     public const PLACEMENTS = [
         'home_thumb' => 'Home Page',
         'gallery'    => 'Gallery page',
+        'gallery_static' => 'Gallery Static Image',
     ];
 
     protected $table         = 'photos';

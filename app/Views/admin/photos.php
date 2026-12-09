@@ -4,7 +4,9 @@
 <?php
 $placements = \App\Models\PhotoModel::PLACEMENTS;
 $selectedPlacement = old('placement') ?: 'gallery';
-$selectedMaxOrder = ($photoCounts[$selectedPlacement] ?? 0) + 1;
+$selectedMaxOrder = $selectedPlacement === 'gallery_static'
+    ? min(2, ($photoCounts[$selectedPlacement] ?? 0) + 1)
+    : ($photoCounts[$selectedPlacement] ?? 0) + 1;
 ?>
 
 <div class="panel">
@@ -62,13 +64,15 @@ $selectedMaxOrder = ($photoCounts[$selectedPlacement] ?? 0) + 1;
 
     const counts = JSON.parse(placement.dataset.photoCounts || '{}');
     const updateMaximum = () => {
-        const max = (Number(counts[placement.value]) || 0) + 1;
+        const count = Number(counts[placement.value]) || 0;
+        const max = placement.value === 'gallery_static' ? Math.min(2, count + 1) : count + 1;
         order.max = String(max);
         if (order.value && Number(order.value) > max) order.value = String(max);
     };
 
     placement.addEventListener('change', updateMaximum);
     order.addEventListener('input', updateMaximum);
+    updateMaximum();
 
 })();
 </script>

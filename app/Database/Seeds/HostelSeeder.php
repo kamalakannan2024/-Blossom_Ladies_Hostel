@@ -35,6 +35,8 @@ class HostelSeeder extends Seeder
                 ['assets/img/flowers.webp', 'Blossom flowers', 'gallery', 1],
                 ['assets/img/bed.webp', 'Comfortable bunk bed', 'gallery', 2],
                 ['assets/img/flowers.webp', 'Blossom flowers', 'gallery', 3],
+                ['assets/img/flowers.webp', 'Left blossom', 'gallery_static', 1],
+                ['assets/img/flowers.webp', 'Right blossom', 'gallery_static', 2],
             ];
 
             foreach ($photos as [$image, $title, $placement, $order]) {

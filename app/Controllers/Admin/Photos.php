@@ -40,6 +40,9 @@ class Photos extends AdminController
 
         $placement = (string) $this->request->getPost('placement');
         $photoCount = (new PhotoModel())->where('placement', $placement)->countAllResults();
+        if ($placement === 'gallery_static' && $photoCount >= 2) {
+            return redirect()->to('admin/photos')->with('error', 'Gallery Static Image allows at most two images.');
+        }
         if ((int) $this->request->getPost('sort_order') > $photoCount + 1) {
             return redirect()->to('admin/photos')->with('error', 'Display order cannot be greater than ' . ($photoCount + 1) . ' for the selected page.');
         }
@@ -108,6 +111,11 @@ class Photos extends AdminController
         $photo = $model->find($id);
         $placement = (string) $this->request->getPost('placement');
 
+        if ($photo !== null && $photo['placement'] !== 'gallery_static' && $placement === 'gallery_static'
+            && $model->where('placement', 'gallery_static')->countAllResults() >= 2) {
+            return redirect()->to('admin/photos')->with('error', 'Gallery Static Image allows at most two images.');
+        }
+
         // A photo moved to the other page keeps its number if free there, else takes the lowest free one.
         if ($photo !== null && $photo['placement'] !== $placement) {
             $used  = array_map('intval', array_column($model->inPlacement($placement), 'sort_order'));
@@ -156,4 +164,5 @@ class Photos extends AdminController
 
         return redirect()->to('admin/photos')->with('success', 'Photo deleted.');
     }
+
 }
