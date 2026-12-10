@@ -6,6 +6,7 @@
     <title><?= esc($title ?? 'Blossom Ladies Hostel') ?></title>
     <meta name="description" content="<?= esc($description ?? 'Blossom Ladies Hostel in Tiruppur offers safe accommodation for women, comfortable rooms and homely food.', 'attr') ?>">
     <meta name="robots" content="index, follow">
+    <meta name="google-site-verification" content="UHROxFETLjA7qD8ATtiolIuiovM0onXduv_6hFyeOYc">
     <link rel="canonical" href="<?= esc($canonical ?? site_url('/'), 'attr') ?>">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Blossom Ladies Hostel">
