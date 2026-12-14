@@ -1,9 +1,10 @@
 <div id="contact" class="page-anchor">
 <?php
 $address = text_lines($content['contact_address']);
-$defaultMapLink = 'https://www.google.com/maps/place/11%C2%B007%2702.6%22N+77%C2%B019%2753.5%22E/@11.1173765,77.3289397,754m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d11.1173765!4d77.3315146?hl=en';
+$mapAddress = '26, Dangamari Rd, Kumar Nagar, Murungapalayam, Tiruppur, Tamil Nadu 641603, India';
+$defaultMapLink = 'https://www.google.com/maps/place/Blossom+Womens+Home/@11.1173742,77.3313986,47m/data=!3m1!1e3!4m6!3m5!1s0x3ba9071bba8ae881:0xec85476dcf2b1b22!8m2!3d11.1173592!4d77.3315894!16s%2Fg%2F11p1ccz00_?hl=en-US';
 $mapLink = $content['map_url'] !== '' ? $content['map_url'] : $defaultMapLink;
-$mapEmbedQuery = '11.1173765,77.3315146';
+$mapEmbedQuery = 'Blossom Womens Home@11.1173592,77.3315894';
 $website = preg_replace('#^https?://#i', '', $content['contact_website']);
 ?>
 
@@ -38,7 +39,8 @@ $website = preg_replace('#^https?://#i', '', $content['contact_website']);
                 <span class="key"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z"/></svg>Location:</span>
                 <a href="<?= esc($mapLink, 'attr') ?>" target="_blank" rel="noopener">View Map</a>
                 <div class="map-box">
-                    <iframe src="https://www.google.com/maps?q=<?= esc($mapEmbedQuery, 'attr') ?>&amp;output=embed" title="Map showing the hostel" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                    <iframe src="https://www.google.com/maps?q=<?= esc($mapEmbedQuery, 'attr') ?>&amp;z=19&amp;output=embed" title="Map showing the hostel" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe>
+                    <a class="map-overlay" href="<?= esc($mapLink, 'attr') ?>" target="_blank" rel="noopener" aria-label="Open hostel location in Google Maps"></a>
                 </div>
             </div>
         </div>

@@ -38,6 +38,8 @@
     ];
     ?>
     <script type="application/ld+json"><?= json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+    <link rel="preload" href="<?= base_url('assets/fonts/BebasNeue-Regular.ttf') ?>" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="<?= base_url('assets/fonts/Carlito-Regular.ttf') ?>" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>">
     <script src="<?= base_url('assets/js/onepage.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/gallery-carousel.js') ?>" defer></script>
