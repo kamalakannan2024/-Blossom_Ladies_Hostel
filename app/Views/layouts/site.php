@@ -43,8 +43,10 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>">
     <script src="<?= base_url('assets/js/onepage.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/gallery-carousel.js') ?>" defer></script>
-<link rel="icon" type="image/png" href="<?= base_url('assets/img/blossom_logo.png') ?>">
-<link rel="apple-touch-icon" href="<?= base_url('assets/img/blossom_logo.png') ?>">
+<link rel="icon" href="<?= base_url('favicon.ico') ?>" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="<?= base_url('assets/img/favicon-48.png') ?>">
+<link rel="icon" type="image/png" sizes="192x192" href="<?= base_url('assets/img/favicon-192.png') ?>">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= base_url('assets/img/apple-touch-icon.png') ?>">
 </head>
 <body>
     <header class="site-header">
