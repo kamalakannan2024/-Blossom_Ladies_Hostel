@@ -43,8 +43,8 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>">
     <script src="<?= base_url('assets/js/onepage.js') ?>" defer></script>
     <script src="<?= base_url('assets/js/gallery-carousel.js') ?>" defer></script>
-<link rel="icon" type="image/webp" href="<?= base_url('assets/img/logo-flowers.webp') ?>">
-<link rel="apple-touch-icon" href="<?= base_url('assets/img/logo-flowers.webp') ?>">
+<link rel="icon" type="image/png" href="<?= base_url('assets/img/blossom_logo.png') ?>">
+<link rel="apple-touch-icon" href="<?= base_url('assets/img/blossom_logo.png') ?>">
 </head>
 <body>
     <header class="site-header">
